@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi ASI Monuments</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  :root { --ink:#202124; --muted:#5f6368; --line:#e0e3e7; --bg:#fff; --track:#eef0f2; }
+  html,body { margin:0; height:100%; font-family: Roboto, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#e5e3df; }
+  #map { position:absolute; inset:0; }
+
+  .panel { position:absolute; z-index:2; top:12px; background:var(--bg); border-radius:8px;
+           box-shadow:0 2px 6px rgba(0,0,0,.3); overflow:hidden; display:flex; flex-direction:column; }
+  .panel.left { left:12px; width:330px; max-width:calc(100vw - 24px); max-height:calc(100vh - 210px); }
+  .panel .scroll { overflow:auto; }
+  .panel input[type=search] { width:100%; box-sizing:border-box; border:0; padding:14px 16px; font-size:15px; outline:none; }
+  .results { max-height:40vh; overflow:auto; border-top:1px solid var(--line); display:none; }
+  .results div { padding:9px 16px; cursor:pointer; font-size:14px; border-bottom:1px solid #f1f3f4; }
+  .results div:hover { background:#f1f3f4; }
+  .results small { color:var(--muted); display:block; }
+
+  details.sec { border-top:1px solid var(--line); padding:8px 12px 10px; font-size:12.5px; }
+  details.sec summary { cursor:pointer; color:var(--muted); font-weight:500; padding:2px 0; }
+  .tools { display:flex; gap:10px; align-items:center; margin:6px 0 4px; font-size:12px; color:var(--muted); flex-wrap:wrap; }
+  .tools button { font:inherit; font-size:12px; color:#1a73e8; background:none; border:0; padding:0; cursor:pointer; }
+  .seg { display:inline-flex; border:1px solid #dadce0; border-radius:14px; overflow:hidden; }
+  .seg button { font:inherit; font-size:12px; color:var(--muted); background:none; border:0; padding:4px 10px; cursor:pointer; }
+  .seg button.on { background:#e8f0fe; color:#1967d2; font-weight:500; }
+
+  .row-cat { display:flex; align-items:center; gap:8px; padding:3px 0; cursor:pointer; }
+  .row-cat input { margin:0; }
+  .ico { width:18px; height:18px; flex:none; color:#3c4043; }
+  .dot { width:12px; height:12px; border-radius:50%; flex:none; display:inline-block; }
+  .count { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+  /* ---- time slider ---- */
+  .timebar { position:absolute; z-index:3; left:50%; transform:translateX(-50%); bottom:28px;
+             width:min(1100px, calc(100vw - 24px)); box-sizing:border-box; background:var(--bg); border-radius:10px;
+             box-shadow:0 2px 8px rgba(0,0,0,.3); padding:10px 18px 8px; }
+  .tb-top { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  #play { width:38px; height:38px; border-radius:50%; border:0; background:#1a73e8; color:#fff; font-size:16px; cursor:pointer; flex:none; }
+  #play:hover { background:#1765cc; }
+  .yr { font-size:26px; font-weight:500; font-variant-numeric:tabular-nums; min-width:118px; }
+  .era { font-size:14px; display:flex; align-items:center; gap:6px; }
+  .era small { color:var(--muted); font-size:12.5px; }
+  .tb-top .seg { margin-left:auto; }
+  .standing { color:var(--muted); font-size:12.5px; }
+  .slider { position:relative; margin:12px 0 0; height:58px; }
+  .bands { position:absolute; left:0; right:0; top:8px; height:10px; background:var(--track); border-radius:5px; overflow:hidden; }
+  .bands span { position:absolute; top:0; height:100%; opacity:.9; }
+  #year { position:absolute; left:0; right:0; top:0; width:100%; margin:0; height:26px; background:transparent;
+          -webkit-appearance:none; appearance:none; cursor:pointer; }
+  #year:focus { outline:none; }
+  #year::-webkit-slider-runnable-track { height:26px; background:transparent; }
+  #year::-moz-range-track { height:26px; background:transparent; }
+  #year::-webkit-slider-thumb { -webkit-appearance:none; width:6px; height:26px; border-radius:3px; background:var(--ink);
+          box-shadow:0 0 0 2px #fff, 0 1px 4px rgba(0,0,0,.4); }
+  #year::-moz-range-thumb { width:6px; height:26px; border-radius:3px; background:var(--ink); border:0; box-shadow:0 0 0 2px #fff; }
+  #year:focus-visible::-webkit-slider-thumb { box-shadow:0 0 0 3px #8ab4f8; }
+  .ticks { position:absolute; left:0; right:0; top:22px; height:36px; font-size:10.5px; color:var(--muted); pointer-events:none; }
+  .ticks span { position:absolute; transform:translateX(-50%); white-space:nowrap; }
+  .ticks span::before { content:""; position:absolute; left:50%; top:-5px; width:1px; height:4px; background:#9aa0a6; }
+  .ticks span.r2 { top:15px; }
+  .ticks span.r2::before { top:-20px; height:19px; }
+  .ticks span.on { color:var(--ink); font-weight:500; }
+  .ticks span.end { transform:translateX(calc(-100% + 8px)); }
+  .ticks span.end::before { left:calc(100% - 8px); }
+  .ticks b { font-weight:500; color:var(--ink); margin-left:3px; }
+
+  .card .ph { width:100%; height:170px; object-fit:cover; display:block; background:#dadce0; }
+  .card .noph { height:100px; display:flex; align-items:center; justify-content:center; color:var(--muted);
+                background:repeating-linear-gradient(45deg,#f1f3f4,#f1f3f4 10px,#e8eaed 10px,#e8eaed 20px); font-size:13px; }
+  .card .body { padding:12px 16px 14px; }
+  .card h3 { margin:0 0 4px; font-size:17px; font-weight:500; line-height:1.3; }
+  .card .sub { color:var(--muted); font-size:13px; margin-bottom:8px; }
+  .card .chip { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; padding:2px 9px 2px 6px; border-radius:10px;
+                 color:#3c4043; background:#f1f3f4; margin-bottom:8px; }
+  .card .chip .ico { width:15px; height:15px; }
+  .card .desc { font-size:14px; line-height:1.45; margin:0 0 10px; }
+  .card .erabox { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:12.5px; }
+  .card .erabox b { font-weight:500; }
+  .card .e1 { display:flex; align-items:center; gap:6px; }
+  .card .e2 { color:var(--muted); margin-top:3px; }
+  .card .status { font-size:12.5px; color:#b3261e; background:#fce8e6; padding:5px 8px; border-radius:6px; margin-bottom:8px; }
+  .card .actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .card .actions a { font-size:13px; text-decoration:none; color:#1a73e8; border:1px solid #dadce0; border-radius:16px; padding:5px 12px; }
+  .card .actions a:hover { background:#f1f8fe; }
+  .card .credit { font-size:10.5px; color:#80868b; margin-top:10px; line-height:1.3; }
+  .card .credit a { color:#80868b; }
+  .maplibregl-popup-content { padding:0; border-radius:10px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.3); width:320px; }
+  .maplibregl-popup-close-button { color:#fff; background:rgba(0,0,0,.45); border-radius:50%; width:26px; height:26px;
+       top:8px; right:8px; font-size:18px; line-height:24px; z-index:1; }
+  .maplibregl-popup-close-button:hover { background:rgba(0,0,0,.65); }
+  @media (max-width: 760px) {
+    .panel.left { max-height:30vh; }
+    .yr { font-size:20px; min-width:90px; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="panel left">
+  <input id="q" type="search" placeholder="Search 94 ASI monuments in Delhi…" autocomplete="off">
+  <div class="results" id="results"></div>
+  <div class="scroll">
+    <details class="sec" open>
+      <summary>Infrastructure categories</summary>
+      <div class="tools"><button data-all="cat">All</button><button data-none="cat">None</button></div>
+      <div id="cats"></div>
+    </details>
+  </div>
+</div>
+
+<div class="timebar">
+  <div class="tb-top">
+    <button id="play" aria-label="Play">▶</button>
+    <div class="yr" id="yrLabel">—</div>
+    <div>
+      <div class="era" id="eraLabel"></div>
+      <div class="standing" id="standing"></div>
+    </div>
+    <span class="seg" id="mode">
+      <button data-mode="cumulative" class="on">Cumulative</button><button data-mode="era">This era only</button>
+    </span>
+  </div>
+  <div class="slider">
+    <div class="bands" id="bands"></div>
+    <input id="year" type="range" min="0" max="1000" step="1" aria-label="Year">
+    <div class="ticks" id="ticks"></div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"id": "1", "name": "Bastion, where a wall of Jahanpanah meets the wall of Rai Pithora fort", "loc": "Adchini", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Tughlaq", "emp2": "Chauhan", "note": "Municipal fortification junction", "lat": 28.5276, "lon": 77.2025, "status": null, "img": "images/1.jpg", "src": "https://commons.wikimedia.org/wiki/File:Bastion,_where_a_wall_of_Jahanpanah_meets_the_wall_of_Rai_Pithora_fort.jpg", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1320, "prec": "decade", "lost": null}, {"id": "2", "name": "Ramp and gateway of Rai Pithora's Fort", "loc": "Adchini", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Chauhan", "emp2": "Tomar", "note": "Fortress perimeter ramp and gate", "lat": 28.5202, "lon": 77.1997, "status": null, "img": "images/2.jpg", "src": "https://commons.wikimedia.org/wiki/File:Ramp_Outer_Wall_of_Lal_kot_and_Rai_Pithora.jpg", "credit": "Roboture · CC BY-SA 3.0", "built": 1166, "prec": "empire-range", "lost": null}, {"id": "5", "name": "Khair-ul-Manzil", "loc": "Babarpur Bazipur (Kakanagar)", "cat": "4. Civic-Scientific, Educational & State Interface", "emp": "Early Mughal", "emp2": null, "note": "Madrasa (educational institution) and congregational mosque", "lat": 28.6075, "lon": 77.2393, "status": null, "img": "images/5.jpg", "src": "https://commons.wikimedia.org/wiki/File:Khairul_Manazil,_Purana_Qila,_Delhi.jpg", "credit": "Varun Shiv Kapur · CC BY 2.0", "built": 1561, "prec": "year", "lost": null}, {"id": "6", "name": "Kos Minar or Mughal Milestone", "loc": "Babarpur Bazipur (Kaka Nagar)", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "Imperial highway distance marker", "lat": 28.6024, "lon": 77.2454, "status": null, "img": "images/6.jpg", "src": "https://commons.wikimedia.org/wiki/File:Mughal-era_Kos_Minar_in_the_Delhi_National_Zoo.jpg", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1526, "prec": "empire-range", "lost": null}, {"id": "7", "name": "The Moti Gate of Sher Shah, Delhi", "loc": "Babarpur Bazipur (Kaka Nagar)", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Suri", "emp2": null, "note": "Urban transit gateway (currently missing)", "lat": 28.605, "lon": 77.24, "status": "Reported missing (Wikipedia N-DL list)", "img": null, "src": null, "credit": null, "built": 1540, "prec": "empire-range", "lost": null}, {"id": "8", "name": "Begampuri Masjid", "loc": "Begampur", "cat": "5. Social & Religious Commons", "emp": "Tughlaq", "emp2": null, "note": "Primary congregational mosque of Jahanpanah", "lat": 28.5386, "lon": 77.2061, "status": null, "img": "images/8.jpg", "src": "https://commons.wikimedia.org/wiki/File:Begampur_Masjid.jpg", "credit": "Varun Shiv Kapur · CC BY 2.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "9", "name": "Phool Chadar aqueduct near Najafgarh Jhil aqueduct", "loc": "Chaukri Mubarakabad", "cat": "1. Hydraulic & Water Provisioning", "emp": "British", "emp2": "Early Mughal", "note": "Water conveyance aqueduct (demolished 1970s)", "lat": 28.678, "lon": 77.175, "status": "Demolished 1970s", "img": null, "src": null, "credit": null, "built": 1803, "prec": "empire-range", "lost": 1970}, {"id": "12", "name": "Ajmeri Gate", "loc": "Bazar Ajmeri Gate", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "City transit and trade gateway of Shahjahanabad", "lat": 28.6462, "lon": 77.2239, "status": null, "img": "images/12.jpg", "src": "https://commons.wikimedia.org/wiki/File:View_of_Ajmeri_gate.JPG", "credit": "Nvvchar · CC BY-SA 3.0", "built": 1526, "prec": "empire-range", "lost": null}, {"id": "13", "name": "Alipur Cemetery", "loc": "Delhi-Alipur Camping Ground", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "British", "emp2": null, "note": "Sanitary burial ground (destroyed 1980s)", "lat": 28.798, "lon": 77.133, "status": "Destroyed 1980s (Wikipedia)", "img": null, "src": null, "credit": null, "built": 1803, "prec": "empire-range", "lost": 1980}, {"id": "14", "name": "Ashoka's Pillar", "loc": "Ferozabad (Feroz Shah Kotla)", "cat": "4. Civic-Scientific, Educational & State Interface", "emp": "Maurya", "emp2": "Tughlaq", "note": "Public state proclamation pillar relocated by Feroz Shah", "lat": 28.6358, "lon": 77.2454, "status": null, "img": "images/14.jpg", "src": "https://commons.wikimedia.org/wiki/File:Ashokan_pillar_building.jpg", "credit": "Varun Shiv Kapur from Berkeley, United States · CC BY 2.0", "built": -300, "prec": "century", "lost": null}, {"id": "15", "name": "Bara Khamba Cemetery", "loc": "Imperial City", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "British", "emp2": null, "note": "Sanitary burial ground (delisted)", "lat": 28.6289, "lon": 77.2255, "status": "Delisted (Wikipedia notes delisting of 3 Delhi monuments on 12 Feb 2026)", "img": null, "src": null, "credit": null, "built": 1803, "prec": "empire-range", "lost": null}, {"id": "16", "name": "Chauburji", "loc": "Ridge near Hindu Rao Hospital", "cat": "5. Social & Religious Commons", "emp": "Tughlaq", "emp2": null, "note": "Mosque / hunting lodge adapted for communal worship", "lat": 28.6816, "lon": 77.2152, "status": null, "img": "images/16.jpg", "src": "https://commons.wikimedia.org/wiki/File:Chauburji._Built_on_top.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "17", "name": "Eremo Cemetery", "loc": "Kishanganj Railway Stn.", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "British", "emp2": null, "note": "Sanitary burial ground", "lat": 28.6386, "lon": 77.2122, "status": null, "img": null, "src": null, "credit": null, "built": 1803, "prec": "empire-range", "lost": null}, {"id": "18a", "name": "Red Fort — Diwan-i-Am (Hall of Public Audience)", "loc": "Red Fort", "cat": "4. Civic-Scientific, Educational & State Interface", "emp": "Early Mughal", "emp2": null, "note": "Formal state-public interface for grievances and royal audiences (sporadic public access)", "lat": 28.656, "lon": 77.2412, "status": null, "img": "images/18a.jpg", "src": "https://commons.wikimedia.org/wiki/File:PXL_20231129_094544810_Diwan-i-Aam_Lal_Qila,_Old_Delhi,_Delhi,_110006_02.jpg", "credit": "Sourabh.biswas003 · CC BY-SA 4.0", "built": 1639, "prec": "year", "lost": null}, {"id": "19", "name": "Delhi Gate", "loc": "Daryaganj", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "Southern city transit gateway of Shahjahanabad", "lat": 28.6411, "lon": 77.2404, "status": null, "img": "images/19.jpg", "src": "https://commons.wikimedia.org/wiki/File:Delhi_Gate.JPG", "credit": "Nvvchar · CC BY-SA 3.0", "built": 1526, "prec": "empire-range", "lost": null}, {"id": "23", "name": "Jantar Mantar", "loc": "Connaught Place", "cat": "4. Civic-Scientific, Educational & State Interface", "emp": "Late Mughal", "emp2": null, "note": "Public astronomical observatory and calendrical instrument", "lat": 28.6272, "lon": 77.2165, "status": null, "img": "images/23.jpg", "src": "https://commons.wikimedia.org/wiki/File:India_Delhi_Jantar_Mantar_observatory_1.jpg", "credit": "Alessio · CC BY-SA 4.0", "built": 1724, "prec": "year", "lost": null}, {"id": "24", "name": "Kashmeri Gate and portion of the City Wall including Water Bastions & ditch", "loc": "Kashmeri Gate", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "British", "emp2": "Early Mughal", "note": "Northern city transit gate and municipal fortification wall", "lat": 28.6664, "lon": 77.229, "status": null, "img": "images/24.jpg", "src": "https://commons.wikimedia.org/wiki/File:Kashmiri_Gate(_front_view).JPG", "credit": "Rahul noida · CC BY-SA 3.0", "built": 1835, "prec": "year", "lost": null}, {"id": "25", "name": "Kotla Ferozabad (walls, bastions, gateways, old Mosque, well)", "loc": "Bahadur Shah Zafar Marg", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Tughlaq", "emp2": null, "note": "Fortified citadel with congregational mosque and public well", "lat": 28.6352, "lon": 77.2455, "status": null, "img": "images/25.jpg", "src": "https://commons.wikimedia.org/wiki/File:Feroz_shah_kotla02_by_ashish.jpg", "credit": "User:आशीष भटनागर · Public domain", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "26", "name": "Lal Darwaza (Khooni Darwaza)", "loc": "South of Delhi Gate", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Suri", "emp2": null, "note": "Northern urban transit gate of Sher Shah's Delhi", "lat": 28.6359, "lon": 77.2409, "status": null, "img": "images/26.jpg", "src": "https://commons.wikimedia.org/wiki/File:Khuni_Darwaza_(3546431862).jpg", "credit": "Varun Shiv Kapur from New Delhi, India · CC BY 2.0", "built": 1540, "prec": "empire-range", "lost": null}, {"id": "27", "name": "Lothian Road Cemetery", "loc": "Kashmeri Gate", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "British", "emp2": null, "note": "Sanitary burial ground", "lat": 28.6613, "lon": 77.2362, "status": null, "img": "images/27.jpg", "src": "https://commons.wikimedia.org/wiki/File:Lothian_Cemetery_11.jpg", "credit": "Hemant Arya · CC BY-SA 3.0", "built": 1803, "prec": "empire-range", "lost": null}, {"id": "28", "name": "The Mosque, Qudsia Garden", "loc": "Qudsia Garden", "cat": "5. Social & Religious Commons", "emp": "Late Mughal", "emp2": null, "note": "Congregational mosque", "lat": 28.6706, "lon": 77.2309, "status": null, "img": "images/28.jpg", "src": "https://commons.wikimedia.org/wiki/File:Qudsia_Mosque.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1707, "prec": "empire-range", "lost": null}, {"id": "29", "name": "Mutiny Telegraph Memorial", "loc": "In front of Old Telegraph Building, Kashmeri Gate", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "British", "emp2": null, "note": "Civic memorial to colonial telegraph communications", "lat": 28.6622, "lon": 77.2345, "status": null, "img": "images/29.jpg", "src": "https://commons.wikimedia.org/wiki/File:DSC_0167_Mutiny_Gate.jpg", "credit": "Kumarsunil391 · CC BY-SA 4.0", "built": 1803, "prec": "empire-range", "lost": null}, {"id": "30", "name": "Nicholson (Kashmeri Gate) Cemetery", "loc": "Kashmeri Gate", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "British", "emp2": null, "note": "Sanitary burial ground", "lat": 28.6687, "lon": 77.2247, "status": null, "img": "images/30.jpg", "src": "https://commons.wikimedia.org/wiki/File:Nicholson_Cemetery.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1803, "prec": "empire-range", "lost": null}, {"id": "31", "name": "Nicholson Statue and its platform and surrounding gardens", "loc": "Outside Kashmeri Gate", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "British", "emp2": null, "note": "Public civic park & monument (statue removed)", "lat": 28.668, "lon": 77.226, "status": "Statue removed in 1970s; deleted from list Dec 2024 (Wikipedia)", "img": "images/31.jpg", "src": "https://commons.wikimedia.org/wiki/File:John_Nicholson_with_naked_sword_in_hand.jpg", "credit": "Unknown authorUnknown author · Public domain", "built": 1803, "prec": "empire-range", "lost": 1970}, {"id": "32", "name": "Old Baoli immediately to the west of Hindu Rao's House", "loc": "On the Ridge, Delhi", "cat": "1. Hydraulic & Water Provisioning", "emp": "Tughlaq", "emp2": null, "note": "Stepwell water provisioning", "lat": 28.676, "lon": 77.2122, "status": null, "img": "images/32.jpg", "src": "https://commons.wikimedia.org/wiki/File:Old_Baoli.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "33", "name": "The Old Entrance Gateway of the Qudsia Garden", "loc": "Qudsia, Delhi", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "Late Mughal", "emp2": null, "note": "Gateway to public/royal pleasure garden", "lat": 28.6706, "lon": 77.2312, "status": null, "img": "images/33.jpg", "src": "https://commons.wikimedia.org/wiki/File:Back_Gateway_Qudsia_Garden.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1707, "prec": "empire-range", "lost": null}, {"id": "34", "name": "The Pirghaib to the north and near Hindu Rao's House", "loc": "On the Ridge, Delhi", "cat": "4. Civic-Scientific, Educational & State Interface", "emp": "Tughlaq", "emp2": "British", "note": "Observatory/lodge used as Great Trigonometrical Survey station", "lat": 28.6764, "lon": 77.2132, "status": null, "img": "images/34.jpg", "src": "https://commons.wikimedia.org/wiki/File:Pir_Ghaib.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "35", "name": "Portion of City wall near which Brig. Gen. John Nicholson was mortally wounded", "loc": "On the Ridge / Near Kabuli Gate", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Early Mughal", "emp2": "British", "note": "Municipal fortification wall", "lat": 28.6675, "lon": 77.2225, "status": null, "img": "images/35.jpg", "src": "https://commons.wikimedia.org/wiki/File:Portion_which_was_mortally_Wounded_John_Nicholson.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1526, "prec": "empire-range", "lost": null}, {"id": "36", "name": "The Punjabi Gate in the Roshanara Bagh", "loc": "Subji Mandi", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "Early Mughal", "emp2": null, "note": "Gateway to historic public garden", "lat": 28.6736, "lon": 77.2016, "status": null, "img": "images/36.jpg", "src": "https://commons.wikimedia.org/wiki/File:Panjabi_Gate.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1650, "prec": "year", "lost": null}, {"id": "37", "name": "Purana Qila (walls, arcades, gateways, bastions, Qila-i-Kuhna Mosque, Sher Mandal)", "loc": "Indrapath, Mathura Road", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Suri", "emp2": "Early Mughal", "note": "Fortified citadel walls, congregational mosque, and library", "lat": 28.6095, "lon": 77.2432, "status": null, "img": "images/37.jpg", "src": "https://commons.wikimedia.org/wiki/File:Qila_Kuhna_Masjid_inside_Puran_Qila,_Delhi.jpg", "credit": "Russ Bowling from USA · CC BY 2.0", "built": 1540, "prec": "year", "lost": null}, {"id": "38", "name": "Rajpur (Mutiny Cemetery)", "loc": "Old Rajpur Cantonment", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "British", "emp2": null, "note": "Sanitary burial ground", "lat": 28.6935, "lon": 77.2055, "status": "Only gateway survives; rest built over (Wikipedia)", "img": "images/38.jpg", "src": "https://commons.wikimedia.org/wiki/File:Rajpur_Cemetery.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1803, "prec": "empire-range", "lost": null}, {"id": "39", "name": "The remaining gateways of the old Magazine with adjoining buildings", "loc": "The Post Office, Delhi", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "British", "emp2": null, "note": "Colonial military ordnance/ammunition depot", "lat": 28.6628, "lon": 77.2335, "status": null, "img": "images/39.jpg", "src": "https://commons.wikimedia.org/wiki/File:Magazine_Gateway.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1803, "prec": "empire-range", "lost": null}, {"id": "40", "name": "Sher Shah's Gate with adjoining walls, bastions and double-line bazaar structure", "loc": "Opposite Purana Qila", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Suri", "emp2": null, "note": "Urban transit gate with commercial bazaar arcades", "lat": 28.6085, "lon": 77.2398, "status": null, "img": "images/40.jpg", "src": "https://commons.wikimedia.org/wiki/File:Sher_Shah_Suri_Gate,_Delhi.jpg", "credit": "Adil Ali · CC BY-SA 3.0", "built": 1540, "prec": "empire-range", "lost": null}, {"id": "45", "name": "Sunehri Masjid near Delhi Fort", "loc": "Delhi Fort", "cat": "5. Social & Religious Commons", "emp": "Late Mughal", "emp2": null, "note": "Congregational neighborhood mosque", "lat": 28.6538, "lon": 77.2403, "status": null, "img": "images/45.jpg", "src": "https://commons.wikimedia.org/wiki/File:Sunehri_Masjid_in_Delhi.jpg", "credit": "ptwo from Allahabad, India · CC BY 2.0", "built": 1707, "prec": "empire-range", "lost": null}, {"id": "48", "name": "Tomb of Roshanara & Baradari", "loc": "Sabzi Mandi", "cat": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds", "emp": "Early Mughal", "emp2": null, "note": "Historic garden pavilion and public park", "lat": 28.6703, "lon": 77.1981, "status": null, "img": "images/48.jpg", "src": "https://commons.wikimedia.org/wiki/File:Front_and_left_side_view_of_tomb_of_Roshanara_Begum.jpg", "credit": "Harvinder Chandigarh · CC BY-SA 4.0", "built": 1526, "prec": "empire-range", "lost": null}, {"id": "51", "name": "Tripolia Gateways", "loc": "Delhi-Karnal Road (GT Road)", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Late Mughal", "emp2": null, "note": "Triple-arched transit gateways on Grand Trunk Road", "lat": 28.6853, "lon": 77.1906, "status": null, "img": "images/51.jpg", "src": "https://commons.wikimedia.org/wiki/File:Tripolia_Gateways.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1707, "prec": "empire-range", "lost": null}, {"id": "52", "name": "Uggar Sain's Baoli (Agrasen ki Baoli)", "loc": "Near Jantar Mantar", "cat": "1. Hydraulic & Water Provisioning", "emp": "Tughlaq", "emp2": "Lodi", "note": "Public stepwell water reservoir", "lat": 28.6261, "lon": 77.225, "status": null, "img": "images/52.jpg", "src": "https://commons.wikimedia.org/wiki/File:Agrasen_ki_Baoli,_New_Delhi,_India_-_20070127.jpg", "credit": "Supreet Sethi http://supreetsethi.net · CC BY-SA 3.0", "built": 1301, "prec": "century", "lost": null}, {"id": "54", "name": "Baoli at Ghiaspur (Nizamuddin Baoli)", "loc": "Nizamuddin", "cat": "1. Hydraulic & Water Provisioning", "emp": "Tughlaq", "emp2": null, "note": "Active communal stepwell", "lat": 28.5916, "lon": 77.2417, "status": null, "img": "images/54.jpg", "src": "https://commons.wikimedia.org/wiki/File:Nizamudin_Baoli_after_Cleanup.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1321, "prec": "year", "lost": null}, {"id": "56", "name": "Tomb of Amir Khusro", "loc": "Ghiaspur, Nizamuddin", "cat": "5. Social & Religious Commons", "emp": "Early Mughal", "emp2": "Tughlaq", "note": "Public Sufi shrine and communal spiritual center", "lat": 28.5914, "lon": 77.2421, "status": null, "img": "images/56.jpg", "src": "https://commons.wikimedia.org/wiki/File:Tomb_of_Amir_Khusro_from_a_roof.jpg", "credit": "Ujala.chowdhry · CC BY-SA 4.0", "built": 1605, "prec": "year", "lost": null}, {"id": "58", "name": "Tomb of Nizamuddin Aulia", "loc": "Ghiaspur, Nizamuddin", "cat": "5. Social & Religious Commons", "emp": "Early Mughal", "emp2": "Tughlaq", "note": "Major public Sufi shrine and charitable commons", "lat": 28.5914, "lon": 77.2419, "status": null, "img": "images/58.jpg", "src": "https://commons.wikimedia.org/wiki/File:Nizamuddin_Dargah_and_Jamaat_Khana_Masjid,_Delhi.jpg", "credit": "https://www.flickr.com/photos/varunshiv/ · CC BY 2.0", "built": 1562, "prec": "year", "lost": null}, {"id": "60", "name": "Hauz Khas Complex (Tomb of Feroz Shah, Madrasa, Dalans, Chhatris, Reservoir)", "loc": "Hauz Khas", "cat": "1. Hydraulic & Water Provisioning", "emp": "Tughlaq", "emp2": "Khaliji", "note": "Major hydraulic reservoir (hauz) + public madrasa complex", "lat": 28.554, "lon": 77.193, "status": null, "img": "images/60.jpg", "src": "https://commons.wikimedia.org/wiki/File:Feroze_Sha%27s_tomb_with_adjoining_Madrasa.JPG", "credit": "Nvvchar (talk) · CC BY-SA 3.0", "built": 1350, "prec": "decade", "lost": null}, {"id": "61", "name": "Bag-i-Alam Gumbad with a Mosque", "loc": "Humayunpur", "cat": "5. Social & Religious Commons", "emp": "Lodi", "emp2": null, "note": "Includes neighborhood mosque for communal worship", "lat": 28.5594, "lon": 77.1945, "status": null, "img": "images/61.jpg", "src": "https://commons.wikimedia.org/wiki/File:Bag-i-Alam_Gumbad.jpg", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "64", "name": "Arab Sarai", "loc": "Patti Ghiapur, Inderpat", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "Caravanserai for travelers and artisans", "lat": 28.5914, "lon": 77.2458, "status": null, "img": "images/64.jpg", "src": "https://commons.wikimedia.org/wiki/File:ARAB_SARAI.jpg", "credit": "Mohitnarayanan · CC BY-SA 3.0", "built": 1560, "prec": "year", "lost": null}, {"id": "65", "name": "Gateway of Arab Sarai facing North towards Purana Qila", "loc": "Near Arab Sarai Village", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "Caravanserai transit gateway", "lat": 28.592, "lon": 77.2456, "status": null, "img": "images/65.jpg", "src": "https://commons.wikimedia.org/wiki/File:Gateway_into_Arab_Sarai,_near_Humayun%27s_tomb_complex,_Delhi.jpg", "credit": "https://www.flickr.com/photos/stevekc/ · CC BY 2.0", "built": 1560, "prec": "decade", "lost": null}, {"id": "66", "name": "Gateway of Arab Sarai facing East towards Humayun's Tomb", "loc": "Near Arab Sarai Village", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "Caravanserai transit gateway", "lat": 28.5913, "lon": 77.2468, "status": null, "img": "images/66.jpg", "src": "https://commons.wikimedia.org/wiki/File:Arab_Ki_Sarai_East_Gate.jpg", "credit": "Ramesh lalwani · CC BY-SA 4.0", "built": 1560, "prec": "decade", "lost": null}, {"id": "67", "name": "Remaining Gateways of Arab Sarai and Abadi-Bagh-Buhalima", "loc": "Near Arab Sarai Village", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "Caravanserai and garden transit gateways", "lat": 28.5925, "lon": 77.2475, "status": null, "img": "images/67.jpg", "src": "https://commons.wikimedia.org/wiki/File:Abadi-Bagh-Buhalima.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1501, "prec": "century", "lost": null}, {"id": "72", "name": "Old Lodi Bridge (Athpula) with approaches", "loc": "Near Tomb of Sikandar Lodi, Khairpur", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "Multi-arched public bridge", "lat": 28.5942, "lon": 77.2225, "status": null, "img": "images/72.jpg", "src": "https://commons.wikimedia.org/wiki/File:Athpula_(eight_piered)_Bridge_in_Lodi_gardens.JPG", "credit": "AKS.9955 · CC BY-SA 4.0", "built": 1526, "prec": "empire-range", "lost": null}, {"id": "73", "name": "Mosque with dalans, courtyard and Bara Gumbad", "loc": "Khairpur (Lodi Gardens)", "cat": "5. Social & Religious Commons", "emp": "Lodi", "emp2": null, "note": "Congregational mosque and gateway", "lat": 28.5925, "lon": 77.2203, "status": null, "img": "images/73.jpg", "src": "https://commons.wikimedia.org/wiki/File:Bara_Gumbad_and_Bara_Gumbad_Masjid.JPG", "credit": "AKS.9955 · CC BY-SA 4.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "82", "name": "Idgah of Kharehra", "loc": "Kharehra village (Hauz Khas Enclave)", "cat": "5. Social & Religious Commons", "emp": "Tughlaq", "emp2": null, "note": "Open-air congregational prayer ground", "lat": 28.5485, "lon": 77.202, "status": null, "img": "images/82.jpg", "src": "https://commons.wikimedia.org/wiki/File:Idgah_Padmani_Enclave.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1404, "prec": "year", "lost": null}, {"id": "83", "name": "Nili Mosque", "loc": "Kharehra village (Hauz Khas Enclave)", "cat": "5. Social & Religious Commons", "emp": "Lodi", "emp2": null, "note": "Neighborhood congregational mosque", "lat": 28.5498, "lon": 77.2035, "status": null, "img": "images/83.jpg", "src": "https://commons.wikimedia.org/wiki/File:Neeli_Masjid_Delhi_Pallav-Journo.jpg", "credit": "Pallav.journo · CC BY-SA 3.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "85", "name": "Khirkee Masjid", "loc": "Village Khirkee", "cat": "5. Social & Religious Commons", "emp": "Tughlaq", "emp2": null, "note": "Fortified congregational mosque", "lat": 28.5314, "lon": 77.2197, "status": null, "img": "images/85.jpg", "src": "https://commons.wikimedia.org/wiki/File:Main_south_entrance.jpg", "credit": "Varun Shiv Kapur · CC BY 2.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "86", "name": "Satpula", "loc": "Village Khirkee", "cat": "1. Hydraulic & Water Provisioning", "emp": "Tughlaq", "emp2": null, "note": "Seven-arched weir, dam, and water regulator", "lat": 28.5297, "lon": 77.2217, "status": null, "img": "images/86.jpg", "src": "https://commons.wikimedia.org/wiki/File:Satpula_from_it%27s_%22lake%22.jpg", "credit": "Varun Shiv Kapur · CC BY 2.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "88", "name": "Jahaz Mahal", "loc": "Mehrauli", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Lodi", "emp2": null, "note": "Pilgrim/traveler serai and pleasure pavilion", "lat": 28.5186, "lon": 77.1811, "status": null, "img": "images/88.jpg", "src": "https://commons.wikimedia.org/wiki/File:Jahaz_Mahal_on_the_bank_of_Hauz-i-Shamsi.jpg", "credit": "Nvvchar · CC BY-SA 3.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "89", "name": "Shamsi Talab (Hauz-i-Shamsi) with platform and entrance gates", "loc": "Mehrauli", "cat": "1. Hydraulic & Water Provisioning", "emp": "Delhi Sultanate Mamluk", "emp2": null, "note": "Large public water reservoir", "lat": 28.518, "lon": 77.1808, "status": null, "img": "images/89.jpg", "src": "https://commons.wikimedia.org/wiki/File:Tower_at_the_location_of_prophet%27s_horse%27s_hoop.jpg", "credit": "Nvvchar · CC BY-SA 3.0", "built": 1206, "prec": "empire-range", "lost": null}, {"id": "90", "name": "Moti Masjid", "loc": "Mehrauli", "cat": "5. Social & Religious Commons", "emp": "Late Mughal", "emp2": null, "note": "Congregational mosque", "lat": 28.5215, "lon": 77.182, "status": null, "img": "images/90.jpg", "src": "https://commons.wikimedia.org/wiki/File:Moti_Masjid,_Mehrauli,_Delhi.jpg", "credit": "Varun Shiv Kapur from Berkeley, United States · CC BY 2.0", "built": 1707, "prec": "empire-range", "lost": null}, {"id": "93", "name": "Qutb Archaeological Area (Quwwat-ul-Islam Mosque, Qutb Minar, Alai Darwaza, Madrasa, etc.)", "loc": "Mehrauli", "cat": "5. Social & Religious Commons", "emp": "Delhi Sultanate Mamluk", "emp2": "Khaliji", "note": "First congregational mosque of Delhi + Alauddin's Madrasa", "lat": 28.5245, "lon": 77.1855, "status": null, "img": "images/93.jpg", "src": "https://commons.wikimedia.org/wiki/File:Q_Minar.jpg", "credit": "Cool sneh13 · CC BY 3.0", "built": 1206, "prec": "empire-range", "lost": null}, {"id": "95", "name": "Tomb and Mosque of Maulana Jamali Kamali", "loc": "Mehrauli", "cat": "5. Social & Religious Commons", "emp": "Early Mughal", "emp2": "Lodi", "note": "Mosque and Sufi shrine", "lat": 28.5197, "lon": 77.1858, "status": null, "img": "images/95.jpg", "src": "https://commons.wikimedia.org/wiki/File:Jamali_Kamali_mosque1.jpg", "credit": "Varun Shiv Kapur · CC BY 2.0", "built": 1528, "prec": "year", "lost": null}, {"id": "96", "name": "Wall Mosque", "loc": "Mehrauli", "cat": "5. Social & Religious Commons", "emp": "Lodi", "emp2": "Early Mughal", "note": "Communal prayer wall mosque", "lat": 28.522, "lon": 77.1835, "status": null, "img": "images/96.jpg", "src": "https://commons.wikimedia.org/wiki/File:Wall_mosque.jpg", "credit": "Roboture · CC BY-SA 3.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "97", "name": "Walls of Lal Kot and Rai Pithora's Fort (Sohan Gate to Adham Khan's Tomb)", "loc": "Mehrauli", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Tomar", "emp2": "Chauhan", "note": "Municipal fortification walls and ditch", "lat": 28.524, "lon": 77.1815, "status": null, "img": "images/97.jpg", "src": "https://commons.wikimedia.org/wiki/File:Qila_Rai_Pithora_wall.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1060, "prec": "year", "lost": null}, {"id": "98", "name": "Walls of Lal Kot and Rai Pithora's Fort at meeting point near Jamali Kamali", "loc": "Mehrauli / Lado Sarai", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Tomar", "emp2": "Chauhan", "note": "Municipal fortification walls", "lat": 28.5215, "lon": 77.1875, "status": null, "img": "images/98.jpg", "src": "https://commons.wikimedia.org/wiki/File:Walls_of_Lal_Kot_and_Rai_Pithora%27s_fort_at_the_point_where_they_meet_together.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 736, "prec": "empire-range", "lost": null}, {"id": "99", "name": "Wall of Rai Pithora's Fort including gateways and bastions", "loc": "Mehrauli", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Chauhan", "emp2": null, "note": "Municipal fortification walls and gates", "lat": 28.5236, "lon": 77.1852, "status": null, "img": "images/99.jpg", "src": "https://commons.wikimedia.org/wiki/File:Wall_of_Rai_Pithora.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1166, "prec": "empire-range", "lost": null}, {"id": "100", "name": "Gates and walls of Mubarakpur Kotla", "loc": "Mubarakpur Kotla", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Sayyid", "emp2": null, "note": "Fortified village/settlement perimeter walls and gates", "lat": 28.572, "lon": 77.2215, "status": null, "img": "images/100.jpg", "src": "https://commons.wikimedia.org/wiki/File:Gates_and_walls_of_Mubarakpur_Kotla.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1414, "prec": "empire-range", "lost": null}, {"id": "101", "name": "Moth-ki-Masjid", "loc": "Behind South Extension Part II", "cat": "5. Social & Religious Commons", "emp": "Lodi", "emp2": null, "note": "Major congregational mosque", "lat": 28.5608, "lon": 77.2183, "status": null, "img": "images/101.jpg", "src": "https://commons.wikimedia.org/wiki/File:Moth_Ki_Masjid_(3547501703).jpg", "credit": "Varun Shiv Kapur from New Delhi, India · CC BY 2.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "107", "name": "Mosque attached to Mubarak Shah Tomb", "loc": "Mubarakpur Kotla", "cat": "5. Social & Religious Commons", "emp": "Sayyid", "emp2": null, "note": "Neighborhood mosque", "lat": 28.5721, "lon": 77.2204, "status": null, "img": "images/107.jpg", "src": "https://commons.wikimedia.org/wiki/File:Kotla_Mubarakpur_mosque.jpg", "credit": "Varun Shiv Kapur · CC BY 2.0", "built": 1414, "prec": "empire-range", "lost": null}, {"id": "111", "name": "Baoli (Munirka II, 318)", "loc": "Munirka", "cat": "1. Hydraulic & Water Provisioning", "emp": "Lodi", "emp2": null, "note": "Communal stepwell", "lat": 28.5565, "lon": 77.1715, "status": null, "img": "images/111.jpg", "src": "https://commons.wikimedia.org/wiki/File:Boali_Munirka.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "113", "name": "Unnamed Mosque (Munirka 314)", "loc": "Munirka", "cat": "5. Social & Religious Commons", "emp": "Lodi", "emp2": null, "note": "Neighborhood mosque", "lat": 28.5562, "lon": 77.172, "status": null, "img": "images/113.jpg", "src": "https://commons.wikimedia.org/wiki/File:Wall_Mosque_R_K_Puram.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "118", "name": "Unnamed Mosque & Unnamed Tomb (Munirka 321 & 322)", "loc": "Munirka", "cat": "5. Social & Religious Commons", "emp": "Lodi", "emp2": null, "note": "Includes neighborhood mosque", "lat": 28.557, "lon": 77.1728, "status": null, "img": "images/118.jpg", "src": "https://commons.wikimedia.org/wiki/File:Baori_Tomb.JPG", "credit": "Siva301in · CC BY-SA 3.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "120", "name": "Afsar-wala-ki-Masjid with dalans and paved court", "loc": "Nizamuddin", "cat": "5. Social & Religious Commons", "emp": "Early Mughal", "emp2": null, "note": "Neighborhood mosque", "lat": 28.5912, "lon": 77.2453, "status": null, "img": "images/120.jpg", "src": "https://commons.wikimedia.org/wiki/File:Afsarwala_Mosque_Front_View.jpg", "credit": "IshiSenpai · CC BY-SA 4.0", "built": 1560, "prec": "decade", "lost": null}, {"id": "122", "name": "Bara Pulah Bridge", "loc": "South of Nizamuddin", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "11-arched stone transit bridge", "lat": 28.5864, "lon": 77.2481, "status": null, "img": "images/122.jpg", "src": "https://commons.wikimedia.org/wiki/File:Barahpulla_(3544950003).jpg", "credit": "Varun Shiv Kapur from New Delhi, India · CC BY 2.0", "built": 1621, "prec": "year", "lost": null}, {"id": "136", "name": "Gateways of Badli-ki-Serai", "loc": "Village Pipal Thala (GT Road)", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "Caravanserai transit gateways", "lat": 28.7297, "lon": 77.1583, "status": null, "img": "images/136.jpg", "src": "https://commons.wikimedia.org/wiki/File:Badli_ki_Sarai_Gateways.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1526, "prec": "empire-range", "lost": null}, {"id": "138", "name": "Siri Fort Wall remnants", "loc": "Shahpur Jat", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Khaliji", "emp2": null, "note": "Municipal fortification walls of Siri", "lat": 28.5478, "lon": 77.2158, "status": null, "img": "images/138.jpg", "src": "https://commons.wikimedia.org/wiki/File:Ruins_of_Siri_Fort_wall,_New_Delhi,_India_-_20090517.jpg", "credit": "Nvvchar. · CC BY-SA 3.0", "built": 1290, "prec": "empire-range", "lost": null}, {"id": "139", "name": "Internal buildings of Siri (Muhammadi Wali Masjid, Bulbul-ki, Makhdum-ki Masjid, Baradari, Motiyan-wala dome, Thana-wala / Tohfewala Gumbad)", "loc": "Shahpur Jat", "cat": "5. Social & Religious Commons", "emp": "Lodi", "emp2": "Khaliji; Tughlaq", "note": "Group of mosques and domed buildings inside/near Siri", "lat": 28.547039, "lon": 77.208491, "status": null, "img": "images/139.jpg", "src": "https://commons.wikimedia.org/wiki/File:Baradari_in_Shahpur_Jat.jpg", "credit": "Varun Shiv Kapur · CC BY 2.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "140", "name": "Nai-ka-Kot", "loc": "Tughlaqabad Kotla (Mehrauli–Badarpur Road)", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Tughlaq", "emp2": null, "note": "Small fortified enclosure near Tughlaqabad", "lat": 28.50432, "lon": 77.27595, "status": null, "img": "images/140.jpg", "src": "https://commons.wikimedia.org/wiki/File:Nai_Ka_Kot.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1301, "prec": "century", "lost": null}, {"id": "143", "name": "Walls of old city of Tughlaqabad", "loc": "Badarpur Zail", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Tughlaq", "emp2": null, "note": "Colossal municipal fortification walls", "lat": 28.5142, "lon": 77.2589, "status": null, "img": "images/143.jpg", "src": "https://commons.wikimedia.org/wiki/File:Citadels_of_Tughlaqabad_fort_020.jpg", "credit": "Anupamg · CC BY-SA 4.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "144", "name": "Walls, gate and bastions of Citadel of Tughlaqabad", "loc": "Badarpur Zail", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Tughlaq", "emp2": null, "note": "Citadel fortifications", "lat": 28.5135, "lon": 77.2595, "status": null, "img": "images/144.jpg", "src": "https://commons.wikimedia.org/wiki/File:A_King%27s_View.JPG", "credit": "Shannon.Mathew · CC BY-SA 3.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "145", "name": "Walls, gate and bastions of Adilabad (Mohammadabad) and causeway", "loc": "Tughlaqabad", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Tughlaq", "emp2": null, "note": "Fortifications and transit causeway", "lat": 28.5061, "lon": 77.2689, "status": null, "img": "images/145.jpg", "src": "https://commons.wikimedia.org/wiki/File:Gate_of_Adilbad_Fort,_Delhi.jpg", "credit": "Rangan Datta Wiki · CC BY-SA 4.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "147", "name": "The Mosque, Wazirabad", "loc": "Wazirabad", "cat": "5. Social & Religious Commons", "emp": "Tughlaq", "emp2": null, "note": "Congregational mosque", "lat": 28.7138, "lon": 77.2328, "status": null, "img": "images/147.jpg", "src": "https://commons.wikimedia.org/wiki/File:Wazirabad_mosque.jpg", "credit": "Mohitnarayanan · CC BY-SA 3.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "148", "name": "Neighbouring Bridge, Wazirabad", "loc": "Wazirabad", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Tughlaq", "emp2": null, "note": "Multi-arched stone bridge / barrage", "lat": 28.714, "lon": 77.233, "status": null, "img": "images/148.jpg", "src": "https://commons.wikimedia.org/wiki/File:Wazirabad_bridge_on_sahibi_river.jpg", "credit": "Mohitnarayanan · CC BY-SA 3.0", "built": 1320, "prec": "empire-range", "lost": null}, {"id": "150", "name": "Ashoka Rock Edict", "loc": "Bahapur (East of Kailash / Srinivaspuri)", "cat": "4. Civic-Scientific, Educational & State Interface", "emp": "Maurya", "emp2": null, "note": "Public state proclamation rock edict", "lat": 28.5583, "lon": 77.2558, "status": null, "img": "images/150.jpg", "src": "https://commons.wikimedia.org/wiki/File:Ashoka_Rock_Edict_in_Delhi_surrounded_by_steel_cage.jpg", "credit": "Varun Shiv Kapur from New Delhi, India · CC BY 2.0", "built": -268, "prec": "empire-range", "lost": null}, {"id": "151", "name": "Mandi Mosque", "loc": "Lado Sarai", "cat": "5. Social & Religious Commons", "emp": "Lodi", "emp2": null, "note": "Neighborhood mosque", "lat": 28.5265, "lon": 77.1935, "status": null, "img": "images/151.jpg", "src": "https://commons.wikimedia.org/wiki/File:Madhi_Masjid_qibla_wall_and_side_rooms_(3701092241).jpg", "credit": "Varun Shiv Kapur from New Delhi, India · CC BY 2.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "152", "name": "Rajon-ki-Bain (Rajon ki Baoli) with Mosque and Chhatri", "loc": "Lado Sarai (Mehrauli)", "cat": "1. Hydraulic & Water Provisioning", "emp": "Lodi", "emp2": null, "note": "Public stepwell with attached mosque", "lat": 28.5192, "lon": 77.1819, "status": null, "img": "images/152.jpg", "src": "https://commons.wikimedia.org/wiki/File:Rajon_ki_Bain.jpg", "credit": "Nikhilchandra81 · CC BY-SA 3.0", "built": 1451, "prec": "empire-range", "lost": null}, {"id": "153", "name": "Badaun Gate", "loc": "Lado Sarai", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Chauhan", "emp2": "Tomar; Delhi Sultanate Mamluk", "note": "Historic city transit gateway", "lat": 28.5248, "lon": 77.1912, "status": null, "img": "images/153.jpg", "src": "https://commons.wikimedia.org/wiki/File:Badun_Gate_view.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1166, "prec": "empire-range", "lost": null}, {"id": "154", "name": "Gateway of Lal Kot", "loc": "Lado Sarai", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Tomar", "emp2": null, "note": "Fortress gateway", "lat": 28.5255, "lon": 77.1895, "status": null, "img": "images/154.jpg", "src": "https://commons.wikimedia.org/wiki/File:Gateway_2_of_Lal_kot.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 736, "prec": "empire-range", "lost": null}, {"id": "155", "name": "Gateway of Rai Pithora's Fort", "loc": "Lado Sarai", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Chauhan", "emp2": null, "note": "Fortress gateway", "lat": 28.526, "lon": 77.1905, "status": null, "img": "images/155.jpg", "src": "https://commons.wikimedia.org/wiki/File:Gateway_of_Rai_Pithora_%27s_Fort.JPG", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1166, "prec": "empire-range", "lost": null}, {"id": "156", "name": "Walls of Rai Pithora's Fort and Jahanpanah at meeting point", "loc": "Hauz Rani & Lado Sarai", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Chauhan", "emp2": "Tughlaq", "note": "Municipal fortification walls", "lat": 28.5285, "lon": 77.2055, "status": null, "img": "images/156.jpg", "src": "https://commons.wikimedia.org/wiki/File:Bastion,_where_a_wall_of_Jahanpanah_meets_the_wall_of_Rai_Pithora_fort.jpg", "credit": "Mychel21 · CC BY-SA 3.0", "built": 1166, "prec": "empire-range", "lost": null}, {"id": "158", "name": "Gandhak ki Baoli", "loc": "Mehrauli", "cat": "1. Hydraulic & Water Provisioning", "emp": "Delhi Sultanate Mamluk", "emp2": null, "note": "Public stepwell with sulfurous water", "lat": 28.5194, "lon": 77.1803, "status": null, "img": "images/158.jpg", "src": "https://commons.wikimedia.org/wiki/File:Gandhak_ki_Baoli,_Mehrauli.jpg", "credit": "Varun Shiv Kapur · CC BY 2.0", "built": 1206, "prec": "empire-range", "lost": null}, {"id": "160", "name": "Hauz Shamsi with Jahaz Mahal / Pavilion", "loc": "Mehrauli", "cat": "1. Hydraulic & Water Provisioning", "emp": "Delhi Sultanate Mamluk", "emp2": null, "note": "Public water reservoir", "lat": 28.51812, "lon": 77.18092, "status": null, "img": "images/160.jpg", "src": "https://commons.wikimedia.org/wiki/File:Hauz_Shamsi_pavilion_(3701664490).jpg", "credit": "Varun Shiv Kapur from New Delhi, India · CC BY 2.0", "built": 1206, "prec": "empire-range", "lost": null}, {"id": "161", "name": "Iron Pillar (Hindu)", "loc": "Mehrauli (Qutb Complex)", "cat": "4. Civic-Scientific, Educational & State Interface", "emp": "Gupta", "emp2": null, "note": "Public dynastic/metallurgical victory pillar & inscription", "lat": 28.5247, "lon": 77.1852, "status": null, "img": "images/161.jpg", "src": "https://commons.wikimedia.org/wiki/File:Iron_Pillar,_Delhi.jpg", "credit": "Sujit kumar · CC BY-SA 3.0", "built": 301, "prec": "century", "lost": null}, {"id": "162", "name": "Ancient Mosque, Palam", "loc": "Palam", "cat": "5. Social & Religious Commons", "emp": "Lodi", "emp2": null, "note": "Neighborhood congregational mosque", "lat": 28.5915, "lon": 77.0885, "status": null, "img": null, "src": null, "credit": null, "built": 1451, "prec": "empire-range", "lost": null}, {"id": "164", "name": "Ashokan Pillar", "loc": "On the Ridge near Hindu Rao Hospital", "cat": "4. Civic-Scientific, Educational & State Interface", "emp": "Maurya", "emp2": "Tughlaq", "note": "Public state proclamation pillar relocated from Meerut", "lat": 28.6736, "lon": 77.2125, "status": null, "img": "images/164.jpg", "src": "https://commons.wikimedia.org/wiki/File:Ashokan_Pillar_006.jpg", "credit": "Anupamg · CC BY-SA 4.0", "built": -268, "prec": "empire-range", "lost": null}, {"id": "165", "name": "Sarai Shahji", "loc": "Malviya Nagar", "cat": "2. Mobility, Transit & Trade Networks", "emp": "Early Mughal", "emp2": null, "note": "Caravanserai for travelers", "lat": 28.5365, "lon": 77.2095, "status": null, "img": "images/165.jpg", "src": "https://commons.wikimedia.org/wiki/File:Sarai-Shahji.jpg", "credit": "Vikramjit R.Rai · CC BY-SA 3.0", "built": 1526, "prec": "empire-range", "lost": null}, {"id": "168", "name": "Red Fort fortification wall, Asad Burj, Water Gate, Delhi Gate, Lahori Gate, Jahangiri Gate, Chhatta Bazar, Baoli", "loc": "Red Fort", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Early Mughal", "emp2": "British", "note": "Outer defences, gates and covered bazaar of the Red Fort", "lat": 28.6563, "lon": 77.2408, "status": null, "img": "images/168.jpg", "src": "https://commons.wikimedia.org/wiki/File:Chatta_bazzar.JPG", "credit": "Nigamoza · CC BY-SA 3.0", "built": 1639, "prec": "year", "lost": null}, {"id": "169", "name": "Salimgarh Fort (walls, gates, bastions and buildings)", "loc": "Bela Road", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Suri", "emp2": null, "note": "Island fortress / defense citadel", "lat": 28.66052, "lon": 77.24354, "status": null, "img": "images/169.jpg", "src": "https://commons.wikimedia.org/wiki/File:Entry_to_salimgarh_Fort.JPG", "credit": "Nvvchar · CC BY-SA 3.0", "built": 1546, "prec": "year", "lost": null}, {"id": "170", "name": "Portion of the City Wall of Shahjahanabad", "loc": "Ansari Road, Daryaganj", "cat": "3. Collective Defense & Municipal Fortifications", "emp": "Early Mughal", "emp2": null, "note": "Municipal fortification wall", "lat": 28.6435, "lon": 77.2425, "status": null, "img": "images/170.jpg", "src": "https://commons.wikimedia.org/wiki/File:City_Wall_Darya_Gunj.JPG", "credit": "Ramesh lalwani · CC BY-SA 3.0", "built": 1526, "prec": "empire-range", "lost": null}];
+const EMPIRES = [{"name": "Maurya", "label": "268–232 BCE", "spans": [[-268, -232]]}, {"name": "Gupta", "label": "320–550 CE", "spans": [[320, 550]]}, {"name": "Tomar", "label": "736–1152 CE", "spans": [[736, 1152]]}, {"name": "Chauhan", "label": "1166–1192 CE", "spans": [[1166, 1192]]}, {"name": "Delhi Sultanate Mamluk", "label": "1206–1290 CE", "spans": [[1206, 1290]]}, {"name": "Khaliji", "label": "1290–1320 CE", "spans": [[1290, 1320]]}, {"name": "Tughlaq", "label": "1320–1414 CE", "spans": [[1320, 1414]]}, {"name": "Sayyid", "label": "1414–1451 CE", "spans": [[1414, 1451]]}, {"name": "Lodi", "label": "1451–1526 CE", "spans": [[1451, 1526]]}, {"name": "Early Mughal", "label": "1526–1540, 1555–1707 CE", "spans": [[1526, 1540], [1555, 1707]]}, {"name": "Suri", "label": "1540–1556 CE", "spans": [[1540, 1556]]}, {"name": "Late Mughal", "label": "1707–1857 CE", "spans": [[1707, 1857]]}, {"name": "British", "label": "1803–1947 CE", "spans": [[1803, 1947]]}];
+
+const Y_MIN = -300, Y_MAX = 1947;
+const EMP_COLORS = {
+  "Maurya":"#795548", "Gupta":"#c2185b", "Tomar":"#8e24aa", "Chauhan":"#5e35b1",
+  "Delhi Sultanate Mamluk":"#3949ab", "Khaliji":"#1e88e5", "Tughlaq":"#00838f", "Sayyid":"#00897b",
+  "Lodi":"#43a047", "Early Mughal":"#f9a825", "Suri":"#ef6c00", "Late Mughal":"#e53935", "British":"#546e7a"
+};
+const SHORT = { "Delhi Sultanate Mamluk":"Mamluk", "Khaliji":"Khalji", "Early Mughal":"Mughal", "Late Mughal":"Late Mughal" };
+const ICONS = {"1": "<path d=\"M7.502 19.423c2.602 2.105 6.395 2.105 8.996 0c2.602 -2.105 3.262 -5.708 1.566 -8.546l-4.89 -7.26c-.42 -.625 -1.287 -.803 -1.936 -.397a1.376 1.376 0 0 0 -.41 .397l-4.893 7.26c-1.695 2.838 -1.035 6.441 1.567 8.546z\" />", "2": "<path d=\"M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" /> <path d=\"M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" /> <path d=\"M3 12h6\" /> <path d=\"M15 12h6\" /> <path d=\"M13.6 9.4l3.4 -4.8\" /> <path d=\"M10.4 14.6l-3.4 4.8\" /> <path d=\"M7 4.6l3.4 4.8\" /> <path d=\"M13.6 14.6l3.4 4.8\" />", "3": "<path d=\"M15 19v-2a3 3 0 0 0 -6 0v2a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1v-14h4v3h3v-3h4v3h3v-3h4v14a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1z\" /> <path d=\"M3 11l18 0\" />", "4": "<path d=\"M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0\" /> <path d=\"M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0\" /> <path d=\"M3 6l0 13\" /> <path d=\"M12 6l0 13\" /> <path d=\"M21 6l0 13\" />", "5": "<path d=\"M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" /> <path d=\"M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\" /> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\" /> <path d=\"M21 21v-2a4 4 0 0 0 -3 -3.85\" />", "6": "<path d=\"M12 13l-2 -2\" /> <path d=\"M12 12l2 -2\" /> <path d=\"M12 21v-13\" /> <path d=\"M9.824 16a3 3 0 0 1 -2.743 -3.69a3 3 0 0 1 .304 -4.833a3 3 0 0 1 4.615 -3.707a3 3 0 0 1 4.614 3.707a3 3 0 0 1 .305 4.833a3 3 0 0 1 -2.919 3.695h-4z\" />"};   // Tabler Icons (MIT), keyed by category number
+const catKey = c => String(c).charAt(0);
+const catIcon = (c, cls = "ico") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[catKey(c)]}</svg>`;
+const empColor = e => EMP_COLORS[e] || "#ea4335";
+const EMP = Object.fromEntries(EMPIRES.map(e => [e.name, e]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const catName = c => String(c).replace(/^\d+\.\s*/, "");
+const EMP_COUNT = Object.fromEntries(EMPIRES.map(e => [e.name, DATA.filter(m => m.emp === e.name).length]));
+const fmtY = y => y < 0 ? `${-y} BCE` : `${y} CE`;
+
+// ---- piecewise year scale: empires get readable widths, long gaps are compressed ----
+const KNOTS = [...new Set([Y_MIN, Y_MAX, ...EMPIRES.flatMap(e => e.spans.flat())])].sort((a, b) => a - b);
+const W = KNOTS.slice(1).map((k, i) => Math.max(Math.sqrt(k - KNOTS[i]), 8));
+const CUM = W.reduce((a, w) => (a.push(a[a.length - 1] + w), a), [0]);
+const POS = CUM.map(c => (c / CUM[CUM.length - 1]) * 1000);
+function posAt(y) {
+  y = Math.min(Y_MAX, Math.max(Y_MIN, y));
+  for (let i = 1; i < KNOTS.length; i++) if (y <= KNOTS[i])
+    return POS[i - 1] + (y - KNOTS[i - 1]) / (KNOTS[i] - KNOTS[i - 1]) * (POS[i] - POS[i - 1]);
+  return 1000;
+}
+function yearAt(p) {
+  for (let i = 1; i < POS.length; i++) if (p <= POS[i])
+    return Math.round(KNOTS[i - 1] + (p - POS[i - 1]) / (POS[i] - POS[i - 1]) * (KNOTS[i] - KNOTS[i - 1]));
+  return Y_MAX;
+}
+// Active empire: the span containing y that started most recently (handles 1290, 1540, 1555 overlaps).
+function activeEmpire(y) {
+  let best = null, bestStart = -Infinity;
+  EMPIRES.forEach(e => e.spans.forEach(([a, b]) => { if (a <= y && y <= b && a > bestStart) { best = e; bestStart = a; } }));
+  return best;
+}
+
+// ---- popup cards ------------------------------------------------------------
+function builtText(m) {
+  const e = EMP[m.emp];
+  switch (m.prec) {
+    case "year":   return `Built ${fmtY(m.built)}`;
+    case "decade": return `Built c. ${m.built}s`;
+    case "century": {
+      const n = m.built > 0 ? Math.floor((m.built - 1) / 100) + 1 : Math.floor((-m.built - 1) / 100) + 1;
+      const suf = (n % 100 >= 11 && n % 100 <= 13) ? "th" : ({1:"st",2:"nd",3:"rd"}[n % 10] || "th");
+      return `Built ${n}${suf} century ${m.built < 0 ? "BCE" : "CE"}`;
+    }
+    default: return `No exact date — placed at the start of the ${e.name} period (${e.label})`;
+  }
+}
+function card(m) {
+  const e = EMP[m.emp];
+  const photo = m.img ? `<img class="ph" src="${esc(m.img)}" alt="${esc(m.name)}">` : `<div class="noph">No openly licensed photo found</div>`;
+  const status = m.status && m.status !== "None" ? `<div class="status">⚠ ${esc(m.status)}</div>` : "";
+  const sec = m.emp2 ? `<div class="e2">Secondary attribution: ${esc(m.emp2)}${EMP[m.emp2] ? " (" + esc(EMP[m.emp2].label) + ")" : ""}</div>` : "";
+  const lost = m.lost ? ` · Lost c. ${m.lost}s` : "";
+  const credit = m.img ? `<div class="credit">Photo: ${esc(m.credit || "Wikimedia Commons")} — <a href="${esc(m.src)}" target="_blank" rel="noopener">Wikimedia Commons</a></div>` : "";
+  return `<div class="card">${photo}<div class="body">
+    <h3>${esc(m.name)}</h3>
+    <div class="sub">ASI S.No. ${esc(m.id)} · ${esc(m.loc)}</div>
+    <span class="chip">${catIcon(m.cat)}${esc(catName(m.cat))}</span>
+    <p class="desc">${esc(m.note)}</p>
+    <div class="erabox">
+      <div class="e1"><span class="dot" style="background:${empColor(e.name)}"></span><b>${esc(e.name)}</b>· ${esc(e.label)}</div>
+      <div class="e2">${esc(builtText(m))}${lost}</div>${sec}
+    </div>
+    ${status}
+    <div class="actions">
+      <a href="#" data-goto="${esc(m.id)}">Show on timeline</a>
+      <a href="https://www.openstreetmap.org/directions?route=%3B${m.lat}%2C${m.lon}#map=17/${m.lat}/${m.lon}" target="_blank" rel="noopener">Directions</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lon}" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+    ${credit}
+  </div></div>`;
+}
+// ---- state -------------------------------------------------------------------
+const state = { year: 1947, mode: "cumulative", cat: {} };
+DATA.forEach(m => { state.cat[m.cat] = true; });
+
+const monumentsGeo = { type: "FeatureCollection", features: DATA.map(m => ({
+  type: "Feature", id: Number.parseInt(m.id, 10) * 10 + (m.id.endsWith("a") ? 1 : 0),
+  geometry: { type: "Point", coordinates: [m.lon, m.lat] },
+  properties: { id: m.id, emp: m.emp, cat: m.cat, catk: catKey(m.cat), built: m.built, lostF: m.lost ?? 99999, name: m.name }
+})) };
+const BY_ID = Object.fromEntries(DATA.map(m => [m.id, m]));
+
+// Same predicate as the map filter, used only for the "N standing" count.
+function visibleAt(m, y, act) {
+  if (!state.cat[m.cat]) return false;
+  if (!(m.built <= y && (m.lost == null || m.lost > y))) return false;
+  return state.mode === "cumulative" || (act && m.emp === act.name);
+}
+function monumentFilter() {
+  const y = state.year, act = activeEmpire(y);
+  const f = ["all",
+    ["<=", ["get", "built"], y],
+    [">", ["get", "lostF"], y],
+    ["in", ["get", "cat"], ["literal", Object.keys(state.cat).filter(k => state.cat[k])]]];
+  if (state.mode === "era") f.push(act ? ["==", ["get", "emp"], act.name] : ["==", 1, 0]);
+  return f;
+}
+
+// ---- map ---------------------------------------------------------------------
+const map = new maplibregl.Map({
+  container: "map",
+  style: "https://tiles.openfreemap.org/styles/liberty",
+  bounds: [[Math.min(...DATA.map(m => m.lon)), Math.min(...DATA.map(m => m.lat))], [Math.max(...DATA.map(m => m.lon)), Math.max(...DATA.map(m => m.lat))]],
+  fitBoundsOptions: { padding: innerWidth > 760 ? { top: 60, bottom: 200, left: 360, right: 60 } : { top: 40, bottom: 200, left: 20, right: 20 } },
+  attributionControl: { compact: true }
+});
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+
+// Pin = empire-coloured marker with the category icon in white. Built as SVG, rasterised at 2x.
+function pinImage(color, catk) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="98" viewBox="-1 -1 32 49">
+    <path d="M15 0C6.7 0 0 6.6 0 14.8c0 11.1 15 32.7 15 32.7s15-21.6 15-32.7C30 6.6 23.3 0 15 0z" fill="${color}" stroke="rgba(0,0,0,.3)" stroke-width="1"/>
+    <g transform="translate(6 5.8) scale(.75)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[catk]}</g></svg>`;
+  return new Promise((res, rej) => { const img = new Image(64, 98); img.onload = () => res(img); img.onerror = rej;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+}
+const pinId = (emp, catk) => `pin|${emp}|${catk}`;
+
+// OpenFreeMap's style compares feature properties (e.g. POI "rank", shield "ref_length") that some
+// features lack, which makes MapLibre log "Expected value to be of type number, but found null".
+// Wrap those reads in coalesce so a missing value simply fails the comparison.
+function nullSafe(expr) {
+  if (!Array.isArray(expr)) return expr;
+  const [op, a, b] = expr;
+  if (["<", "<=", ">", ">="].includes(op) && Array.isArray(a) && a[0] === "get" && a.length === 2 && typeof b === "number")
+    return [op, ["coalesce", a, op[0] === "<" ? 1e9 : -1e9], b];
+  return expr.map(nullSafe);
+}
+map.once("style.load", () => {
+  map.getStyle().layers.forEach(l => {
+    if (!l.filter) return;
+    const f = nullSafe(l.filter);
+    if (JSON.stringify(f) !== JSON.stringify(l.filter)) map.setFilter(l.id, f, { validate: false });
+  });
+});
+
+map.on("load", async () => {
+  await Promise.all(EMPIRES.flatMap(e => Object.keys(ICONS).map(async k =>
+    map.addImage(pinId(e.name, k), await pinImage(empColor(e.name), k), { pixelRatio: 2 }))));
+
+  map.addSource("monuments", { type: "geojson", data: monumentsGeo });
+  map.addLayer({ id: "pins", type: "symbol", source: "monuments", filter: monumentFilter(),
+    layout: { "icon-image": ["concat", "pin|", ["get", "emp"], "|", ["get", "catk"]], "icon-anchor": "bottom", "icon-allow-overlap": true, "icon-ignore-placement": true,
+              "symbol-sort-key": ["-", 0, ["get", "built"]] } });
+
+  map.on("mouseenter", "pins", () => map.getCanvas().style.cursor = "pointer");
+  map.on("mouseleave", "pins", () => map.getCanvas().style.cursor = "");
+  map.on("click", "pins", ev => openCard(BY_ID[ev.features[0].properties.id]));
+  applyFilters();
+});
+
+// First year at which monument m is shown in the current mode.
+function targetYear(m) {
+  let y = m.built;
+  if (state.mode === "era" && activeEmpire(y)?.name !== m.emp) {
+    const span = EMP[m.emp].spans.find(([, b]) => b >= y);
+    if (span) y = Math.max(y, span[0]);
+  }
+  return y;
+}
+const POPUP_OFFSET = { "bottom": [0, -48], "bottom-left": [0, -48], "bottom-right": [0, -48], "top": [0, 0],
+  "top-left": [0, 0], "top-right": [0, 0], "left": [16, -25], "right": [-16, -25], "center": [0, -25] };
+let popup;
+function openCard(m) {
+  popup?.remove();
+  popup = new maplibregl.Popup({ maxWidth: "320px", offset: POPUP_OFFSET, focusAfterOpen: false })
+    .setLngLat([m.lon, m.lat]).setHTML(card(m)).addTo(map);
+}
+document.addEventListener("click", ev => {
+  const a = ev.target.closest("[data-goto]"); if (!a) return;
+  ev.preventDefault(); stop(); setYear(targetYear(BY_ID[a.dataset.goto]));
+});
+
+// ---- applying state ------------------------------------------------------------
+function applyFilters() {
+  if (!map.getLayer("pins")) return;
+  map.setFilter("pins", monumentFilter());
+}
+function setYear(y, { push = true } = {}) {
+  state.year = Math.min(Y_MAX, Math.max(Y_MIN, Math.round(y)));
+  slider.value = posAt(state.year);
+  const act = activeEmpire(state.year);
+  yrLabel.textContent = fmtY(state.year);
+  eraLabel.innerHTML = act
+    ? `<span class="dot" style="background:${empColor(act.name)}"></span><b>${esc(act.name)}</b> <small>${esc(act.label)}</small>`
+    : `<small>Between the empires in our list</small>`;
+  const n = DATA.filter(m => visibleAt(m, state.year, act)).length;
+  standing.textContent = `${n} monument${n === 1 ? "" : "s"} shown`;
+  document.querySelectorAll("#ticks span").forEach(t => t.classList.toggle("on", act && t.dataset.emp === act.name));
+  if (push) history.replaceState(null, "", "#" + state.year);
+  applyFilters();
+}
+function yearFromHash() {
+  const m = location.hash.match(/^#(?:year=)?(-?\d{1,4})$/);
+  return m ? Number(m[1]) : null;
+}
+window.addEventListener("hashchange", () => { const y = yearFromHash(); if (y != null && y !== state.year) setYear(y, { push: false }); });
+
+// ---- slider ----------------------------------------------------------------------
+const slider = document.getElementById("year"), yrLabel = document.getElementById("yrLabel"),
+      eraLabel = document.getElementById("eraLabel"), standing = document.getElementById("standing");
+slider.addEventListener("input", () => { stop(); setYear(yearAt(Number(slider.value))); });
+slider.addEventListener("keydown", ev => {
+  const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -25, PageUp: 25 }[ev.key];
+  if (d) { ev.preventDefault(); stop(); setYear(state.year + d); }
+});
+const bands = document.getElementById("bands"), ticks = document.getElementById("ticks");
+EMPIRES.forEach((e, i) => {
+  e.spans.forEach(([a, b]) => bands.insertAdjacentHTML("beforeend",
+    `<span style="left:${posAt(a) / 10}%;width:${(posAt(b) - posAt(a)) / 10}%;background:${empColor(e.name)}" title="${esc(e.name)} ${esc(e.label)}"></span>`));
+  const [a, b] = e.spans.reduce((x, s) => (s[1] - s[0] > x[1] - x[0] ? s : x));
+  ticks.insertAdjacentHTML("beforeend",
+    `<span class="${i % 2 ? "r2" : ""}${i === EMPIRES.length - 1 ? " end" : ""}" data-emp="${esc(e.name)}" style="left:${(posAt(a) + posAt(b)) / 20}%"
+       title="${esc(e.name)} · ${esc(e.label)} · ${EMP_COUNT[e.name]} monuments">${esc(SHORT[e.name] || e.name)}<b>${EMP_COUNT[e.name]}</b></span>`);
+});
+
+// Play: constant speed in slider space, so each empire gets similar screen time.
+let timer = null;
+const playBtn = document.getElementById("play");
+function stop() { clearInterval(timer); timer = null; playBtn.textContent = "▶"; playBtn.setAttribute("aria-label", "Play"); }
+playBtn.onclick = () => {
+  if (timer) return stop();
+  if (state.year >= Y_MAX) setYear(Y_MIN);
+  playBtn.textContent = "❚❚"; playBtn.setAttribute("aria-label", "Pause");
+  let p = posAt(state.year);
+  timer = setInterval(() => {
+    p = Math.min(1000, p + 2.5);
+    let y = yearAt(p); if (y <= state.year && p < 1000) y = state.year + 1;
+    p = Math.max(p, posAt(y));
+    setYear(y);
+    if (state.year >= Y_MAX) stop();
+  }, 60);
+};
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+  state.mode = b.dataset.mode;
+  document.querySelectorAll("[data-mode]").forEach(x => x.classList.toggle("on", x === b));
+  setYear(state.year);
+});
+
+// ---- side menus ------------------------------------------------------------------
+const count = (k, v) => DATA.filter(m => m[k] === v).length;
+function checkbox(kind, key) {
+  const cb = document.createElement("input");
+  cb.type = "checkbox"; cb.checked = true; cb.dataset.kind = kind; cb.dataset.key = key;
+  cb.onchange = () => { state[kind][key] = cb.checked; setYear(state.year); };
+  return cb;
+}
+function syncChecks() { document.querySelectorAll("input[data-kind]").forEach(cb => cb.checked = state[cb.dataset.kind][cb.dataset.key]); }
+const cats = document.getElementById("cats");
+Object.keys(state.cat).sort().forEach(key => {
+  const lab = document.createElement("label"); lab.className = "row-cat";
+  lab.append(checkbox("cat", key));
+  lab.insertAdjacentHTML("beforeend", `${catIcon(key)}${esc(catName(key))}<span class="count">${count("cat", key)}</span>`);
+  cats.appendChild(lab);
+});
+document.querySelectorAll("[data-all],[data-none]").forEach(b => b.onclick = () => {
+  const kind = b.dataset.all || b.dataset.none;
+  Object.keys(state[kind]).forEach(k => state[kind][k] = !!b.dataset.all); syncChecks(); setYear(state.year);
+});
+// ---- search ------------------------------------------------------------------------
+const q = document.getElementById("q"), res = document.getElementById("results");
+q.addEventListener("input", () => {
+  const t = q.value.trim().toLowerCase();
+  if (!t) { res.style.display = "none"; return; }
+  const hits = DATA.filter(m => [m.name, m.loc, m.note, m.emp].join(" ").toLowerCase().includes(t)).slice(0, 30);
+  res.innerHTML = hits.length ? "" : `<div><small>No matches</small></div>`;
+  hits.forEach(m => {
+    const d = document.createElement("div");
+    d.innerHTML = `${esc(m.name)}<small>${esc(m.emp)} · ${fmtY(m.built)} · ${esc(m.loc)}</small>`;
+    d.onclick = () => {
+      stop(); state.cat[m.cat] = true; syncChecks();
+      setYear(visibleAt(m, state.year, activeEmpire(state.year)) ? state.year : targetYear(m));
+      map.flyTo({ center: [m.lon, m.lat], zoom: 15.5 }); openCard(m); res.style.display = "none";
+    };
+    res.appendChild(d);
+  });
+  res.style.display = "block";
+});
+setYear(yearFromHash() ?? state.year, { push: false });
+</script>
+</body>
+</html>

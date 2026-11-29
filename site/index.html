@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi's Historical Public Infrastructure</title>
+<meta name="description" content="94 ASI-protected public monuments of Delhi, from Mauryan edicts to British Delhi, on a scroll-driven map.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" defer></script>
+<script src="story.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-grid">
+  <div class="hero-inner">
+    <h1>Delhi's Historical Public Infrastructure</h1>
+    <!-- Write-up, section 1 -->
+    <h2 class="subtitle">Monuments as (erstwhile) public infrastructure</h2>
+    <div class="intro">
+      <p>While Delhi’s monuments today serve as public spaces for citizens, tourists, lovers, and archaeologists, have they always existed as "monuments"? By definition, a monument is a structure built to commemorate a person, event, or achievement. A bridge, a cemetery, a school, or a fort is not inherently a monument.</p>
+      <p>I propose a sharper lens: what kind of public infrastructure was a monument when it was still in active use? Asking this reveals the actual role a structure played in daily urban life, and in turn, how the city itself evolved over time.</p>
+      <p class="lead-q">How, then, do we define public infrastructure?</p>
+    </div>
+  </div>
+  <figure class="hero-art">
+    <img src="images/robert-smith-purana-qila-1823.webp" width="800" height="568"
+         alt="Oil painting of the ruined main gateway of the Purana Qila, its red sandstone arch and crumbling upper storeys glowing in evening light, with horsemen on the road in front">
+    <figcaption>Robert Smith. <i>Inside the Main Entrance of the Purana Qila in Delhi</i>, 1823. Oil on canvas. Courtesy of Google Art Project</figcaption>
+  </figure>
+  </div>
+  <a class="scroll-cue" href="#public-goods">
+    <span>Scroll</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </a>
+</header>
+
+<!-- Write-up, sections 2–4: one screen each, alternating right / left / right (numbered I–III) -->
+<section class="essay essay-right" id="public-goods" aria-labelledby="public-goods-h">
+  <figure class="essay-fig">
+    <img src="images/essay-1.jpg" alt="A red sandstone octagonal pavilion with a domed chhatri, framed by trees across a green lawn, with pink bougainvillea in the foreground" loading="lazy" width="1800" height="1350">
+    <figcaption>Picture taken by me.</figcaption>
+  </figure>
+  <div class="essay-mark" aria-hidden="true">I</div>
+  <article class="essay-body">
+    <h2 id="public-goods-h">What are public goods?</h2>
+    <p>Paul Samuelson, in his 1954 work <i>“The Pure Theory of Public Expenditure"</i> defined pure public goods by non-excludability and non-rivalry. Non-excludability means that people cannot be prevented from using or benefiting from use of said goods/services, even without paying. Non-rivalrous means that the said goods/services can be used or consumed by people without reducing its availability or quality for others. Roads, air, bridges, law &amp; order are examples of pure public goods. Water, however, is not a pure public good. While it is (largely) non-excludable, it is rivalrous as usage of water by one person reduces the quantity available for others. In economics, water resources are instead seen through a lens of common pool resources, or “commons” (defined by Elanor Ostrom in her work <i>“Governing the Commons”</i>) which require collective rules and community management to keep shared water resources sustainable, rather than just the physical water itself.</p>
+  </article>
+</section>
+
+<section class="essay essay-left" id="public-infrastructure" aria-labelledby="public-infrastructure-h">
+  <article class="essay-body">
+    <h2 id="public-infrastructure-h">What is public infrastructure?</h2>
+    <p>Commons and public goods are a broader definitional lens to look at public infrastructure. Within it, there are functional &amp; social lenses. The <strong>functional lens</strong> looks at what infrastructure was meant to enable:</p>
+    <ol class="args">
+      <li>Historical infrastructure as durable physical investments that organize urban water management, spatial movement, and collective resilience across generations<sup class="fn"><a href="#fn1" id="fnref1" aria-label="Note 1">1</a></sup>.</li>
+      <li>Historical infrastructures as "matter that enable the movement of other matter" (roads, bridges, gateways, serais), while also acting as civic-political signals of state authority (e.g., public edicts)<sup class="fn"><a href="#fn2" id="fnref2" aria-label="Note 2">2</a></sup>.</li>
+    </ol>
+    <p>A <strong>social lens</strong> on the other hand, defines public infrastructure as the physical spaces and institutions that shape how people interact and build social capital<sup class="fn"><a href="#fn3" id="fnref3" aria-label="Note 3">3</a></sup>. This includes libraries, schools, houses of worship, and parks. The social infrastructure funded through charitable endowments also shed light on the civic and welfare infrastructure of a city<sup class="fn"><a href="#fn4" id="fnref4" aria-label="Note 4">4</a></sup>, which in this case would be medieval and early-modern Delhi.</p>
+    <ol class="notes" aria-label="Notes">
+      <li id="fn1">Smith &amp; Pugliese (2024), "Relevance of the Archaeology of Infrastructure" in <i>Framing Society in the Past: Infrastructure in Archaeological Discourse</i> (Routledge). <a href="#fnref1" aria-label="Back to text">↩</a></li>
+      <li id="fn2">Brian Larkin (2013), "The Politics and Poetics of Infrastructure" (<i>Annual Review of Anthropology</i>, 42, 327–343). <a href="#fnref2" aria-label="Back to text">↩</a></li>
+      <li id="fn3">Eric Klinenberg (2018), <i>Palaces for the People: How Social Infrastructure Can Help Fight Inequality, Polarization, and the Decline of Civic Life</i> (Crown). <a href="#fnref3" aria-label="Back to text">↩</a></li>
+      <li id="fn4">Stephen P. Blake (1991), <i>Shahjahanabad: The Sovereign City in Mughal India, 1639–1739</i> (Cambridge University Press). <a href="#fnref4" aria-label="Back to text">↩</a></li>
+    </ol>
+  </article>
+  <div class="essay-mark" aria-hidden="true">II</div>
+  <figure class="essay-fig">
+    <img src="images/essay-2.jpg" alt="The red sandstone walls and domed gateway of the Red Fort seen across a lawn through trees with yellow autumn leaves" loading="lazy" width="1800" height="1350">
+    <figcaption>Picture taken by me.</figcaption>
+  </figure>
+</section>
+
+<section class="essay essay-right" id="delhi-infrastructure" aria-labelledby="delhi-infrastructure-h">
+  <figure class="essay-fig">
+    <img src="images/essay-3.jpg" alt="Two stepped stone graves on a raised platform, with a white marble dome rising above the trees beyond" loading="lazy" width="1350" height="1800">
+    <figcaption>Picture taken by me.</figcaption>
+  </figure>
+  <div class="essay-mark" aria-hidden="true">III</div>
+  <article class="essay-body">
+    <h2 id="delhi-infrastructure-h">Monuments as Delhi’s Public Infrastructure</h2>
+    <p>Looking at Delhi’s monuments on the <a href="https://srdc.delhi.gov.in/en/srdc/heritage-buildings-under-asi" target="_blank" rel="noopener">Archaeological Survey of India Heritage Buildings list</a>, we can classify monuments as public infrastructure of the past in the following ways:</p>
+    <ol class="cats-list">
+      <li><span class="cat-ico" data-cat-icon="1"></span>Hydraulic &amp; Water Provisioning</li>
+      <li><span class="cat-ico" data-cat-icon="2"></span>Mobility, Transit &amp; Trade Networks</li>
+      <li><span class="cat-ico" data-cat-icon="3"></span>Defence and Municipal Fortifications</li>
+      <li><span class="cat-ico" data-cat-icon="4"></span>Civic-Scientific, Educational &amp; State Interface</li>
+      <li><span class="cat-ico" data-cat-icon="5"></span>Social &amp; Religious Commons</li>
+      <li><span class="cat-ico" data-cat-icon="6"></span>Public Green Space, Civic Memorials &amp; Cemeteries</li>
+    </ol>
+    <p>Building on my <a href="https://kaustubh-misra.github.io/delhi-monuments/?v=1" target="_blank" rel="noopener">previous work of classifying Delhi monuments by the empires</a> which built them, we will use the same classification of 13 major empires in Delhi, and we will trace the development of Delhi’s public infrastructure through their rule.</p>
+  </article>
+</section>
+
+<main id="scrolly">
+  <div class="stage">
+    <div class="mapframe" id="mapframe">
+      <div id="map" role="region" aria-label="Map of Delhi's monuments"></div>
+      <div class="yearbadge" id="yearbadge" aria-live="polite"></div>
+
+      <!-- Category legend + filter for the story steps (explore mode has its own panel) -->
+      <div class="story-legend" id="story-legend">
+        <details class="sec" id="catsec-story" open>
+          <summary>Infrastructure categories <span class="sum-count" id="story-total"></span></summary>
+          <div class="tools"><button type="button" data-all>All</button><button type="button" data-none>None</button></div>
+          <div class="cat-list" data-cat-list></div>
+        </details>
+      </div>
+
+      <!-- Free-exploration controls (hidden during the story) -->
+      <div class="explore-ui" id="explore-ui" aria-hidden="true">
+        <div class="panel">
+          <input id="q" type="search" placeholder="Search monuments…" autocomplete="off" aria-label="Search monuments">
+          <div class="results" id="results"></div>
+          <details class="sec" id="catsec" open>
+            <summary>Infrastructure categories</summary>
+            <div class="tools"><button type="button" data-all>All</button><button type="button" data-none>None</button></div>
+            <div id="cats" class="cat-list" data-cat-list></div>
+          </details>
+        </div>
+
+        <div class="timebar">
+          <div class="tb-top">
+            <button id="play" type="button" aria-label="Play">▶</button>
+            <div class="yr" id="yrLabel">—</div>
+            <div class="tb-era">
+              <div class="era" id="eraLabel"></div>
+              <div class="standing" id="standing"></div>
+            </div>
+            <span class="seg" id="mode">
+              <button type="button" data-mode="cumulative" class="on">Cumulative</button><button type="button" data-mode="era">This era only</button>
+            </span>
+          </div>
+          <div class="slider">
+            <div class="bands" id="bands"></div>
+            <input id="year" type="range" min="0" max="1000" step="1" aria-label="Year">
+            <div class="ticks" id="ticks"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="steps" id="steps"><!-- filled from story.js --></div>
+
+  <section class="explore-zone" id="explore" aria-labelledby="explore-title">
+    <div class="explore-hint">
+      <h2 id="explore-title">Explore freely</h2>
+      <p>Drag the map, use <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + scroll or the buttons to zoom, move the year slider, and open any pin.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>
+      <h2>Sources</h2>
+      <ul>
+        <li>Monument list: Archaeological Survey of India, Delhi Circle list of Monuments of National Importance (SRDC numbering), reconciled with Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_Monuments_of_National_Importance_in_Delhi">List of Monuments of National Importance in Delhi</a>.</li>
+        <li>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL); tiles by <a href="https://openfreemap.org">OpenFreeMap</a>; rendered with <a href="https://maplibre.org">MapLibre GL JS</a>.</li>
+        <li>Photos: <a href="https://commons.wikimedia.org">Wikimedia Commons</a>; each photo's author and licence is credited on its card.</li>
+        <li>Inspired by <a href="https://archive.org/details/delhithousandyea0000peck" target="_blank" rel="noopener">Lucy Peck's <i>Delhi: A Thousand Years of Building</i></a>.</li>
+        <li>Icons: <a href="https://tabler.io/icons">Tabler Icons</a> (MIT). Type: <a href="https://fonts.google.com/specimen/EB+Garamond">EB Garamond</a> (OFL). Palette: <a href="https://octet.design/colors/palette/ornate-mughal-color-palette-1732871975/">Ornate Mughal</a>, Octet Design.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Method notes</h2>
+      <ul>
+        <li>Positions are the latitude/longitude in our reconciled sheet, checked against Wikipedia's coordinates.</li>
+        <li>A monument appears from its construction year. 26 years come from dated sources; the other 68 are placed at the start of their empire's period, using our reference periods (e.g. Tughlaq 1320–1414).</li>
+        <li>Monuments that were demolished or destroyed disappear in the decade they were lost.</li>
+        <li>Historical city boundaries are not drawn: no openly licensed outlines exist yet.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="credit-line">
+    <p>This is a Kaustubh Misra project.</p>
+    <ul class="social" aria-label="Social media">
+      <li><a href="https://x.com/MisraKaustubh" target="_blank" rel="noopener">Twitter</a></li>
+      <li><a href="https://www.linkedin.com/in/kaustubh-misra/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://www.instagram.com/kaustubhmisra/" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

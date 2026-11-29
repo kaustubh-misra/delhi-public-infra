@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delhi ASI Monuments</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  :root { --ink:#202124; --muted:#5f6368; --line:#e0e3e7; --bg:#fff; --track:#eef0f2; }
+  html,body { margin:0; height:100%; font-family: Roboto, "Segoe UI", Arial, sans-serif; color:var(--ink); background:#e5e3df; }
+  #map { position:absolute; inset:0; }
+
+  .panel { position:absolute; z-index:2; top:12px; background:var(--bg); border-radius:8px;
+           box-shadow:0 2px 6px rgba(0,0,0,.3); overflow:hidden; display:flex; flex-direction:column; }
+  .panel.left { left:12px; width:330px; max-width:calc(100vw - 24px); max-height:calc(100vh - 210px); }
+  .panel .scroll { overflow:auto; }
+  .panel input[type=search] { width:100%; box-sizing:border-box; border:0; padding:14px 16px; font-size:15px; outline:none; }
+  .results { max-height:40vh; overflow:auto; border-top:1px solid var(--line); display:none; }
+  .results div { padding:9px 16px; cursor:pointer; font-size:14px; border-bottom:1px solid #f1f3f4; }
+  .results div:hover { background:#f1f3f4; }
+  .results small { color:var(--muted); display:block; }
+
+  details.sec { border-top:1px solid var(--line); padding:8px 12px 10px; font-size:12.5px; }
+  details.sec summary { cursor:pointer; color:var(--muted); font-weight:500; padding:2px 0; }
+  .tools { display:flex; gap:10px; align-items:center; margin:6px 0 4px; font-size:12px; color:var(--muted); flex-wrap:wrap; }
+  .tools button { font:inherit; font-size:12px; color:#1a73e8; background:none; border:0; padding:0; cursor:pointer; }
+  .seg { display:inline-flex; border:1px solid #dadce0; border-radius:14px; overflow:hidden; }
+  .seg button { font:inherit; font-size:12px; color:var(--muted); background:none; border:0; padding:4px 10px; cursor:pointer; }
+  .seg button.on { background:#e8f0fe; color:#1967d2; font-weight:500; }
+
+  .row-cat { display:flex; align-items:center; gap:8px; padding:3px 0; cursor:pointer; }
+  .row-cat input { margin:0; }
+  .ico { width:18px; height:18px; flex:none; color:#3c4043; }
+  .dot { width:12px; height:12px; border-radius:50%; flex:none; display:inline-block; }
+  .count { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; }
+  /* ---- time slider ---- */
+  .timebar { position:absolute; z-index:3; left:50%; transform:translateX(-50%); bottom:28px;
+             width:min(1100px, calc(100vw - 24px)); box-sizing:border-box; background:var(--bg); border-radius:10px;
+             box-shadow:0 2px 8px rgba(0,0,0,.3); padding:10px 18px 8px; }
+  .tb-top { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  #play { width:38px; height:38px; border-radius:50%; border:0; background:#1a73e8; color:#fff; font-size:16px; cursor:pointer; flex:none; }
+  #play:hover { background:#1765cc; }
+  .yr { font-size:26px; font-weight:500; font-variant-numeric:tabular-nums; min-width:118px; }
+  .era { font-size:14px; display:flex; align-items:center; gap:6px; }
+  .era small { color:var(--muted); font-size:12.5px; }
+  .tb-top .seg { margin-left:auto; }
+  .standing { color:var(--muted); font-size:12.5px; }
+  .slider { position:relative; margin:12px 0 0; height:58px; }
+  .bands { position:absolute; left:0; right:0; top:8px; height:10px; background:var(--track); border-radius:5px; overflow:hidden; }
+  .bands span { position:absolute; top:0; height:100%; opacity:.9; }
+  #year { position:absolute; left:0; right:0; top:0; width:100%; margin:0; height:26px; background:transparent;
+          -webkit-appearance:none; appearance:none; cursor:pointer; }
+  #year:focus { outline:none; }
+  #year::-webkit-slider-runnable-track { height:26px; background:transparent; }
+  #year::-moz-range-track { height:26px; background:transparent; }
+  #year::-webkit-slider-thumb { -webkit-appearance:none; width:6px; height:26px; border-radius:3px; background:var(--ink);
+          box-shadow:0 0 0 2px #fff, 0 1px 4px rgba(0,0,0,.4); }
+  #year::-moz-range-thumb { width:6px; height:26px; border-radius:3px; background:var(--ink); border:0; box-shadow:0 0 0 2px #fff; }
+  #year:focus-visible::-webkit-slider-thumb { box-shadow:0 0 0 3px #8ab4f8; }
+  .ticks { position:absolute; left:0; right:0; top:22px; height:36px; font-size:10.5px; color:var(--muted); pointer-events:none; }
+  .ticks span { position:absolute; transform:translateX(-50%); white-space:nowrap; }
+  .ticks span::before { content:""; position:absolute; left:50%; top:-5px; width:1px; height:4px; background:#9aa0a6; }
+  .ticks span.r2 { top:15px; }
+  .ticks span.r2::before { top:-20px; height:19px; }
+  .ticks span.on { color:var(--ink); font-weight:500; }
+  .ticks span.end { transform:translateX(calc(-100% + 8px)); }
+  .ticks span.end::before { left:calc(100% - 8px); }
+  .ticks b { font-weight:500; color:var(--ink); margin-left:3px; }
+
+  .card .ph { width:100%; height:170px; object-fit:cover; display:block; background:#dadce0; }
+  .card .noph { height:100px; display:flex; align-items:center; justify-content:center; color:var(--muted);
+                background:repeating-linear-gradient(45deg,#f1f3f4,#f1f3f4 10px,#e8eaed 10px,#e8eaed 20px); font-size:13px; }
+  .card .body { padding:12px 16px 14px; }
+  .card h3 { margin:0 0 4px; font-size:17px; font-weight:500; line-height:1.3; }
+  .card .sub { color:var(--muted); font-size:13px; margin-bottom:8px; }
+  .card .chip { display:inline-flex; align-items:center; gap:5px; font-size:11.5px; padding:2px 9px 2px 6px; border-radius:10px;
+                 color:#3c4043; background:#f1f3f4; margin-bottom:8px; }
+  .card .chip .ico { width:15px; height:15px; }
+  .card .desc { font-size:14px; line-height:1.45; margin:0 0 10px; }
+  .card .erabox { border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin-bottom:8px; font-size:12.5px; }
+  .card .erabox b { font-weight:500; }
+  .card .e1 { display:flex; align-items:center; gap:6px; }
+  .card .e2 { color:var(--muted); margin-top:3px; }
+  .card .status { font-size:12.5px; color:#b3261e; background:#fce8e6; padding:5px 8px; border-radius:6px; margin-bottom:8px; }
+  .card .actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .card .actions a { font-size:13px; text-decoration:none; color:#1a73e8; border:1px solid #dadce0; border-radius:16px; padding:5px 12px; }
+  .card .actions a:hover { background:#f1f8fe; }
+  .card .credit { font-size:10.5px; color:#80868b; margin-top:10px; line-height:1.3; }
+  .card .credit a { color:#80868b; }
+  .maplibregl-popup-content { padding:0; border-radius:10px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.3); width:320px; }
+  .maplibregl-popup-close-button { color:#fff; background:rgba(0,0,0,.45); border-radius:50%; width:26px; height:26px;
+       top:8px; right:8px; font-size:18px; line-height:24px; z-index:1; }
+  .maplibregl-popup-close-button:hover { background:rgba(0,0,0,.65); }
+  @media (max-width: 760px) {
+    .panel.left { max-height:30vh; }
+    .yr { font-size:20px; min-width:90px; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div class="panel left">
+  <input id="q" type="search" placeholder="Search 94 ASI monuments in Delhi…" autocomplete="off">
+  <div class="results" id="results"></div>
+  <div class="scroll">
+    <details class="sec" open>
+      <summary>Infrastructure categories</summary>
+      <div class="tools"><button data-all="cat">All</button><button data-none="cat">None</button></div>
+      <div id="cats"></div>
+    </details>
+  </div>
+</div>
+
+<div class="timebar">
+  <div class="tb-top">
+    <button id="play" aria-label="Play">▶</button>
+    <div class="yr" id="yrLabel">—</div>
+    <div>
+      <div class="era" id="eraLabel"></div>
+      <div class="standing" id="standing"></div>
+    </div>
+    <span class="seg" id="mode">
+      <button data-mode="cumulative" class="on">Cumulative</button><button data-mode="era">This era only</button>
+    </span>
+  </div>
+  <div class="slider">
+    <div class="bands" id="bands"></div>
+    <input id="year" type="range" min="0" max="1000" step="1" aria-label="Year">
+    <div class="ticks" id="ticks"></div>
+  </div>
+</div>
+
+<script>
+const DATA = __DATA__;
+const EMPIRES = __EMPIRES__;
+
+const Y_MIN = -300, Y_MAX = 1947;
+const EMP_COLORS = {
+  "Maurya":"#795548", "Gupta":"#c2185b", "Tomar":"#8e24aa", "Chauhan":"#5e35b1",
+  "Delhi Sultanate Mamluk":"#3949ab", "Khaliji":"#1e88e5", "Tughlaq":"#00838f", "Sayyid":"#00897b",
+  "Lodi":"#43a047", "Early Mughal":"#f9a825", "Suri":"#ef6c00", "Late Mughal":"#e53935", "British":"#546e7a"
+};
+const SHORT = { "Delhi Sultanate Mamluk":"Mamluk", "Khaliji":"Khalji", "Early Mughal":"Mughal", "Late Mughal":"Late Mughal" };
+const ICONS = __ICONS__;   // Tabler Icons (MIT), keyed by category number
+const catKey = c => String(c).charAt(0);
+const catIcon = (c, cls = "ico") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[catKey(c)]}</svg>`;
+const empColor = e => EMP_COLORS[e] || "#ea4335";
+const EMP = Object.fromEntries(EMPIRES.map(e => [e.name, e]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const catName = c => String(c).replace(/^\d+\.\s*/, "");
+const EMP_COUNT = Object.fromEntries(EMPIRES.map(e => [e.name, DATA.filter(m => m.emp === e.name).length]));
+const fmtY = y => y < 0 ? `${-y} BCE` : `${y} CE`;
+
+// ---- piecewise year scale: empires get readable widths, long gaps are compressed ----
+const KNOTS = [...new Set([Y_MIN, Y_MAX, ...EMPIRES.flatMap(e => e.spans.flat())])].sort((a, b) => a - b);
+const W = KNOTS.slice(1).map((k, i) => Math.max(Math.sqrt(k - KNOTS[i]), 8));
+const CUM = W.reduce((a, w) => (a.push(a[a.length - 1] + w), a), [0]);
+const POS = CUM.map(c => (c / CUM[CUM.length - 1]) * 1000);
+function posAt(y) {
+  y = Math.min(Y_MAX, Math.max(Y_MIN, y));
+  for (let i = 1; i < KNOTS.length; i++) if (y <= KNOTS[i])
+    return POS[i - 1] + (y - KNOTS[i - 1]) / (KNOTS[i] - KNOTS[i - 1]) * (POS[i] - POS[i - 1]);
+  return 1000;
+}
+function yearAt(p) {
+  for (let i = 1; i < POS.length; i++) if (p <= POS[i])
+    return Math.round(KNOTS[i - 1] + (p - POS[i - 1]) / (POS[i] - POS[i - 1]) * (KNOTS[i] - KNOTS[i - 1]));
+  return Y_MAX;
+}
+// Active empire: the span containing y that started most recently (handles 1290, 1540, 1555 overlaps).
+function activeEmpire(y) {
+  let best = null, bestStart = -Infinity;
+  EMPIRES.forEach(e => e.spans.forEach(([a, b]) => { if (a <= y && y <= b && a > bestStart) { best = e; bestStart = a; } }));
+  return best;
+}
+
+// ---- popup cards ------------------------------------------------------------
+function builtText(m) {
+  const e = EMP[m.emp];
+  switch (m.prec) {
+    case "year":   return `Built ${fmtY(m.built)}`;
+    case "decade": return `Built c. ${m.built}s`;
+    case "century": {
+      const n = m.built > 0 ? Math.floor((m.built - 1) / 100) + 1 : Math.floor((-m.built - 1) / 100) + 1;
+      const suf = (n % 100 >= 11 && n % 100 <= 13) ? "th" : ({1:"st",2:"nd",3:"rd"}[n % 10] || "th");
+      return `Built ${n}${suf} century ${m.built < 0 ? "BCE" : "CE"}`;
+    }
+    default: return `No exact date — placed at the start of the ${e.name} period (${e.label})`;
+  }
+}
+function card(m) {
+  const e = EMP[m.emp];
+  const photo = m.img ? `<img class="ph" src="${esc(m.img)}" alt="${esc(m.name)}">` : `<div class="noph">No openly licensed photo found</div>`;
+  const status = m.status && m.status !== "None" ? `<div class="status">⚠ ${esc(m.status)}</div>` : "";
+  const sec = m.emp2 ? `<div class="e2">Secondary attribution: ${esc(m.emp2)}${EMP[m.emp2] ? " (" + esc(EMP[m.emp2].label) + ")" : ""}</div>` : "";
+  const lost = m.lost ? ` · Lost c. ${m.lost}s` : "";
+  const credit = m.img ? `<div class="credit">Photo: ${esc(m.credit || "Wikimedia Commons")} — <a href="${esc(m.src)}" target="_blank" rel="noopener">Wikimedia Commons</a></div>` : "";
+  return `<div class="card">${photo}<div class="body">
+    <h3>${esc(m.name)}</h3>
+    <div class="sub">ASI S.No. ${esc(m.id)} · ${esc(m.loc)}</div>
+    <span class="chip">${catIcon(m.cat)}${esc(catName(m.cat))}</span>
+    <p class="desc">${esc(m.note)}</p>
+    <div class="erabox">
+      <div class="e1"><span class="dot" style="background:${empColor(e.name)}"></span><b>${esc(e.name)}</b>· ${esc(e.label)}</div>
+      <div class="e2">${esc(builtText(m))}${lost}</div>${sec}
+    </div>
+    ${status}
+    <div class="actions">
+      <a href="#" data-goto="${esc(m.id)}">Show on timeline</a>
+      <a href="https://www.openstreetmap.org/directions?route=%3B${m.lat}%2C${m.lon}#map=17/${m.lat}/${m.lon}" target="_blank" rel="noopener">Directions</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lon}" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+    ${credit}
+  </div></div>`;
+}
+// ---- state -------------------------------------------------------------------
+const state = { year: 1947, mode: "cumulative", cat: {} };
+DATA.forEach(m => { state.cat[m.cat] = true; });
+
+const monumentsGeo = { type: "FeatureCollection", features: DATA.map(m => ({
+  type: "Feature", id: Number.parseInt(m.id, 10) * 10 + (m.id.endsWith("a") ? 1 : 0),
+  geometry: { type: "Point", coordinates: [m.lon, m.lat] },
+  properties: { id: m.id, emp: m.emp, cat: m.cat, catk: catKey(m.cat), built: m.built, lostF: m.lost ?? 99999, name: m.name }
+})) };
+const BY_ID = Object.fromEntries(DATA.map(m => [m.id, m]));
+
+// Same predicate as the map filter, used only for the "N standing" count.
+function visibleAt(m, y, act) {
+  if (!state.cat[m.cat]) return false;
+  if (!(m.built <= y && (m.lost == null || m.lost > y))) return false;
+  return state.mode === "cumulative" || (act && m.emp === act.name);
+}
+function monumentFilter() {
+  const y = state.year, act = activeEmpire(y);
+  const f = ["all",
+    ["<=", ["get", "built"], y],
+    [">", ["get", "lostF"], y],
+    ["in", ["get", "cat"], ["literal", Object.keys(state.cat).filter(k => state.cat[k])]]];
+  if (state.mode === "era") f.push(act ? ["==", ["get", "emp"], act.name] : ["==", 1, 0]);
+  return f;
+}
+
+// ---- map ---------------------------------------------------------------------
+const map = new maplibregl.Map({
+  container: "map",
+  style: "https://tiles.openfreemap.org/styles/liberty",
+  bounds: [[Math.min(...DATA.map(m => m.lon)), Math.min(...DATA.map(m => m.lat))], [Math.max(...DATA.map(m => m.lon)), Math.max(...DATA.map(m => m.lat))]],
+  fitBoundsOptions: { padding: innerWidth > 760 ? { top: 60, bottom: 200, left: 360, right: 60 } : { top: 40, bottom: 200, left: 20, right: 20 } },
+  attributionControl: { compact: true }
+});
+map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+
+// Pin = empire-coloured marker with the category icon in white. Built as SVG, rasterised at 2x.
+function pinImage(color, catk) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="98" viewBox="-1 -1 32 49">
+    <path d="M15 0C6.7 0 0 6.6 0 14.8c0 11.1 15 32.7 15 32.7s15-21.6 15-32.7C30 6.6 23.3 0 15 0z" fill="${color}" stroke="rgba(0,0,0,.3)" stroke-width="1"/>
+    <g transform="translate(6 5.8) scale(.75)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ICONS[catk]}</g></svg>`;
+  return new Promise((res, rej) => { const img = new Image(64, 98); img.onload = () => res(img); img.onerror = rej;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); });
+}
+const pinId = (emp, catk) => `pin|${emp}|${catk}`;
+
+// OpenFreeMap's style compares feature properties (e.g. POI "rank", shield "ref_length") that some
+// features lack, which makes MapLibre log "Expected value to be of type number, but found null".
+// Wrap those reads in coalesce so a missing value simply fails the comparison.
+function nullSafe(expr) {
+  if (!Array.isArray(expr)) return expr;
+  const [op, a, b] = expr;
+  if (["<", "<=", ">", ">="].includes(op) && Array.isArray(a) && a[0] === "get" && a.length === 2 && typeof b === "number")
+    return [op, ["coalesce", a, op[0] === "<" ? 1e9 : -1e9], b];
+  return expr.map(nullSafe);
+}
+map.once("style.load", () => {
+  map.getStyle().layers.forEach(l => {
+    if (!l.filter) return;
+    const f = nullSafe(l.filter);
+    if (JSON.stringify(f) !== JSON.stringify(l.filter)) map.setFilter(l.id, f, { validate: false });
+  });
+});
+
+map.on("load", async () => {
+  await Promise.all(EMPIRES.flatMap(e => Object.keys(ICONS).map(async k =>
+    map.addImage(pinId(e.name, k), await pinImage(empColor(e.name), k), { pixelRatio: 2 }))));
+
+  map.addSource("monuments", { type: "geojson", data: monumentsGeo });
+  map.addLayer({ id: "pins", type: "symbol", source: "monuments", filter: monumentFilter(),
+    layout: { "icon-image": ["concat", "pin|", ["get", "emp"], "|", ["get", "catk"]], "icon-anchor": "bottom", "icon-allow-overlap": true, "icon-ignore-placement": true,
+              "symbol-sort-key": ["-", 0, ["get", "built"]] } });
+
+  map.on("mouseenter", "pins", () => map.getCanvas().style.cursor = "pointer");
+  map.on("mouseleave", "pins", () => map.getCanvas().style.cursor = "");
+  map.on("click", "pins", ev => openCard(BY_ID[ev.features[0].properties.id]));
+  applyFilters();
+});
+
+// First year at which monument m is shown in the current mode.
+function targetYear(m) {
+  let y = m.built;
+  if (state.mode === "era" && activeEmpire(y)?.name !== m.emp) {
+    const span = EMP[m.emp].spans.find(([, b]) => b >= y);
+    if (span) y = Math.max(y, span[0]);
+  }
+  return y;
+}
+const POPUP_OFFSET = { "bottom": [0, -48], "bottom-left": [0, -48], "bottom-right": [0, -48], "top": [0, 0],
+  "top-left": [0, 0], "top-right": [0, 0], "left": [16, -25], "right": [-16, -25], "center": [0, -25] };
+let popup;
+function openCard(m) {
+  popup?.remove();
+  popup = new maplibregl.Popup({ maxWidth: "320px", offset: POPUP_OFFSET, focusAfterOpen: false })
+    .setLngLat([m.lon, m.lat]).setHTML(card(m)).addTo(map);
+}
+document.addEventListener("click", ev => {
+  const a = ev.target.closest("[data-goto]"); if (!a) return;
+  ev.preventDefault(); stop(); setYear(targetYear(BY_ID[a.dataset.goto]));
+});
+
+// ---- applying state ------------------------------------------------------------
+function applyFilters() {
+  if (!map.getLayer("pins")) return;
+  map.setFilter("pins", monumentFilter());
+}
+function setYear(y, { push = true } = {}) {
+  state.year = Math.min(Y_MAX, Math.max(Y_MIN, Math.round(y)));
+  slider.value = posAt(state.year);
+  const act = activeEmpire(state.year);
+  yrLabel.textContent = fmtY(state.year);
+  eraLabel.innerHTML = act
+    ? `<span class="dot" style="background:${empColor(act.name)}"></span><b>${esc(act.name)}</b> <small>${esc(act.label)}</small>`
+    : `<small>Between the empires in our list</small>`;
+  const n = DATA.filter(m => visibleAt(m, state.year, act)).length;
+  standing.textContent = `${n} monument${n === 1 ? "" : "s"} shown`;
+  document.querySelectorAll("#ticks span").forEach(t => t.classList.toggle("on", act && t.dataset.emp === act.name));
+  if (push) history.replaceState(null, "", "#" + state.year);
+  applyFilters();
+}
+function yearFromHash() {
+  const m = location.hash.match(/^#(?:year=)?(-?\d{1,4})$/);
+  return m ? Number(m[1]) : null;
+}
+window.addEventListener("hashchange", () => { const y = yearFromHash(); if (y != null && y !== state.year) setYear(y, { push: false }); });
+
+// ---- slider ----------------------------------------------------------------------
+const slider = document.getElementById("year"), yrLabel = document.getElementById("yrLabel"),
+      eraLabel = document.getElementById("eraLabel"), standing = document.getElementById("standing");
+slider.addEventListener("input", () => { stop(); setYear(yearAt(Number(slider.value))); });
+slider.addEventListener("keydown", ev => {
+  const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -25, PageUp: 25 }[ev.key];
+  if (d) { ev.preventDefault(); stop(); setYear(state.year + d); }
+});
+const bands = document.getElementById("bands"), ticks = document.getElementById("ticks");
+EMPIRES.forEach((e, i) => {
+  e.spans.forEach(([a, b]) => bands.insertAdjacentHTML("beforeend",
+    `<span style="left:${posAt(a) / 10}%;width:${(posAt(b) - posAt(a)) / 10}%;background:${empColor(e.name)}" title="${esc(e.name)} ${esc(e.label)}"></span>`));
+  const [a, b] = e.spans.reduce((x, s) => (s[1] - s[0] > x[1] - x[0] ? s : x));
+  ticks.insertAdjacentHTML("beforeend",
+    `<span class="${i % 2 ? "r2" : ""}${i === EMPIRES.length - 1 ? " end" : ""}" data-emp="${esc(e.name)}" style="left:${(posAt(a) + posAt(b)) / 20}%"
+       title="${esc(e.name)} · ${esc(e.label)} · ${EMP_COUNT[e.name]} monuments">${esc(SHORT[e.name] || e.name)}<b>${EMP_COUNT[e.name]}</b></span>`);
+});
+
+// Play: constant speed in slider space, so each empire gets similar screen time.
+let timer = null;
+const playBtn = document.getElementById("play");
+function stop() { clearInterval(timer); timer = null; playBtn.textContent = "▶"; playBtn.setAttribute("aria-label", "Play"); }
+playBtn.onclick = () => {
+  if (timer) return stop();
+  if (state.year >= Y_MAX) setYear(Y_MIN);
+  playBtn.textContent = "❚❚"; playBtn.setAttribute("aria-label", "Pause");
+  let p = posAt(state.year);
+  timer = setInterval(() => {
+    p = Math.min(1000, p + 2.5);
+    let y = yearAt(p); if (y <= state.year && p < 1000) y = state.year + 1;
+    p = Math.max(p, posAt(y));
+    setYear(y);
+    if (state.year >= Y_MAX) stop();
+  }, 60);
+};
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+  state.mode = b.dataset.mode;
+  document.querySelectorAll("[data-mode]").forEach(x => x.classList.toggle("on", x === b));
+  setYear(state.year);
+});
+
+// ---- side menus ------------------------------------------------------------------
+const count = (k, v) => DATA.filter(m => m[k] === v).length;
+function checkbox(kind, key) {
+  const cb = document.createElement("input");
+  cb.type = "checkbox"; cb.checked = true; cb.dataset.kind = kind; cb.dataset.key = key;
+  cb.onchange = () => { state[kind][key] = cb.checked; setYear(state.year); };
+  return cb;
+}
+function syncChecks() { document.querySelectorAll("input[data-kind]").forEach(cb => cb.checked = state[cb.dataset.kind][cb.dataset.key]); }
+const cats = document.getElementById("cats");
+Object.keys(state.cat).sort().forEach(key => {
+  const lab = document.createElement("label"); lab.className = "row-cat";
+  lab.append(checkbox("cat", key));
+  lab.insertAdjacentHTML("beforeend", `${catIcon(key)}${esc(catName(key))}<span class="count">${count("cat", key)}</span>`);
+  cats.appendChild(lab);
+});
+document.querySelectorAll("[data-all],[data-none]").forEach(b => b.onclick = () => {
+  const kind = b.dataset.all || b.dataset.none;
+  Object.keys(state[kind]).forEach(k => state[kind][k] = !!b.dataset.all); syncChecks(); setYear(state.year);
+});
+// ---- search ------------------------------------------------------------------------
+const q = document.getElementById("q"), res = document.getElementById("results");
+q.addEventListener("input", () => {
+  const t = q.value.trim().toLowerCase();
+  if (!t) { res.style.display = "none"; return; }
+  const hits = DATA.filter(m => [m.name, m.loc, m.note, m.emp].join(" ").toLowerCase().includes(t)).slice(0, 30);
+  res.innerHTML = hits.length ? "" : `<div><small>No matches</small></div>`;
+  hits.forEach(m => {
+    const d = document.createElement("div");
+    d.innerHTML = `${esc(m.name)}<small>${esc(m.emp)} · ${fmtY(m.built)} · ${esc(m.loc)}</small>`;
+    d.onclick = () => {
+      stop(); state.cat[m.cat] = true; syncChecks();
+      setYear(visibleAt(m, state.year, activeEmpire(state.year)) ? state.year : targetYear(m));
+      map.flyTo({ center: [m.lon, m.lat], zoom: 15.5 }); openCard(m); res.style.display = "none";
+    };
+    res.appendChild(d);
+  });
+  res.style.display = "block";
+});
+setYear(yearFromHash() ?? state.year, { push: false });
+</script>
+</body>
+</html>

@@ -1,0 +1,3013 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2025,
+     28.5276
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "1",
+    "Monument / Site Name": "Bastion, where a wall of Jahanpanah meets the wall of Rai Pithora fort",
+    "Official Name (SRDC list)": "Bastion, where a wall of Jahan panah meets the wall of Rai Pithora fort",
+    "Location": "Adchini",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": "Chauhan",
+    "Attribution Confidence": "High",
+    "Classification Notes": "Municipal fortification junction",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5276,
+    "Wikipedia N-DL Lon": 77.20252,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "decade",
+    "year_lost": null,
+    "year_basis": "Basis: \"(1320s–30s)\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1997,
+     28.5202
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "2",
+    "Monument / Site Name": "Ramp and gateway of Rai Pithora's Fort",
+    "Official Name (SRDC list)": "Ramp and gateway of Rai Pithora's Fort",
+    "Location": "Adchini",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Chauhan",
+    "Empire (Secondary)": "Tomar",
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Fortress perimeter ramp and gate",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.52022,
+    "Wikipedia N-DL Lon": 77.19973,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1166,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Chauhan (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2393,
+     28.6075
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "5",
+    "Monument / Site Name": "Khair-ul-Manzil",
+    "Official Name (SRDC list)": "Khair-ul-Manzil",
+    "Location": "Babarpur Bazipur (Kakanagar)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "4. Civic-Scientific, Educational & State Interface",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Madrasa (educational institution) and congregational mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.6074778,
+    "Wikipedia N-DL Lon": 77.2393073,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1561,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"Built 1561\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2454,
+     28.6024
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "6",
+    "Monument / Site Name": "Kos Minar or Mughal Milestone",
+    "Official Name (SRDC list)": "Kos Minar or Mughal Mile stone",
+    "Location": "Babarpur Bazipur (Kaka Nagar)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Imperial highway distance marker",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.602424,
+    "Wikipedia N-DL Lon": 77.245417,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1526,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Early Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.24,
+     28.605
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "7",
+    "Monument / Site Name": "The Moti Gate of Sher Shah, Delhi",
+    "Official Name (SRDC list)": "The Moti Gate of Shershah, Delhi",
+    "Location": "Babarpur Bazipur (Kaka Nagar)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Suri",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Urban transit gateway (currently missing)",
+    "Coordinate Precision": "Demolished / Missing (Approx. Site)",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": "Reported missing (Wikipedia N-DL list)",
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1540,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Suri (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2061,
+     28.5386
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "8",
+    "Monument / Site Name": "Begampuri Masjid",
+    "Official Name (SRDC list)": "Begampuri Masjid",
+    "Location": "Begampur",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Primary congregational mosque of Jahanpanah",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 4361 m — review",
+    "Wikipedia N-DL Lat": 28.521,
+    "Wikipedia N-DL Lon": 77.246,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.175,
+     28.678
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "9",
+    "Monument / Site Name": "Phool Chadar aqueduct near Najafgarh Jhil aqueduct",
+    "Official Name (SRDC list)": "Phool Chadar aqueduct near Najafgarh Jhil aqueduct",
+    "Location": "Chaukri Mubarakabad",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": "Early Mughal",
+    "Attribution Confidence": "Low",
+    "Classification Notes": "Water conveyance aqueduct (demolished 1970s)",
+    "Coordinate Precision": "Demolished / Missing (Approx. Site)",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": "Demolished 1970s",
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1803,
+    "year_precision": "empire-range",
+    "year_lost": 1970,
+    "year_basis": "Start of British (no date in Basis); lost: \"Demolished 1970s\" (decade)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2239,
+     28.6462
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "12",
+    "Monument / Site Name": "Ajmeri Gate",
+    "Official Name (SRDC list)": "Ajmeri Gate",
+    "Location": "Bazar Ajmeri Gate",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "City transit and trade gateway of Shahjahanabad",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.6462,
+    "Wikipedia N-DL Lon": 77.2239,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1526,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Early Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.133,
+     28.798
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "13",
+    "Monument / Site Name": "Alipur Cemetery",
+    "Official Name (SRDC list)": "Alipur Cemetery",
+    "Location": "Delhi-Alipur Camping Ground",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Sanitary burial ground (destroyed 1980s)",
+    "Coordinate Precision": "Demolished / Missing (Approx. Site)",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": "Destroyed 1980s (Wikipedia)",
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1803,
+    "year_precision": "empire-range",
+    "year_lost": 1980,
+    "year_basis": "Start of British (no date in Basis); lost: \"Destroyed 1980s\" (decade)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2454,
+     28.6358
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "14",
+    "Monument / Site Name": "Ashoka's Pillar",
+    "Official Name (SRDC list)": "Ashoka's pillar",
+    "Location": "Ferozabad (Feroz Shah Kotla)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "4. Civic-Scientific, Educational & State Interface",
+    "Empire (Primary)": "Maurya",
+    "Empire (Secondary)": "Tughlaq",
+    "Attribution Confidence": "High",
+    "Classification Notes": "Public state proclamation pillar relocated by Feroz Shah",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.635826,
+    "Wikipedia N-DL Lon": 77.245388,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": -300,
+    "year_precision": "century",
+    "year_lost": null,
+    "year_basis": "Basis: \"3rd c. BCE\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2255,
+     28.6289
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "15",
+    "Monument / Site Name": "Bara Khamba Cemetery",
+    "Official Name (SRDC list)": "Bara Khamba Cemetery",
+    "Location": "Imperial City",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Sanitary burial ground (delisted)",
+    "Coordinate Precision": "Demolished / Missing (Approx. Site)",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": "Delisted (Wikipedia notes delisting of 3 Delhi monuments on 12 Feb 2026)",
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1803,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of British (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2152,
+     28.6816
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "16",
+    "Monument / Site Name": "Chauburji",
+    "Official Name (SRDC list)": "Chauburji",
+    "Location": "Ridge near Hindu Rao Hospital",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Mosque / hunting lodge adapted for communal worship",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.6816,
+    "Wikipedia N-DL Lon": 77.2152,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2122,
+     28.6386
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "17",
+    "Monument / Site Name": "Eremo Cemetery",
+    "Official Name (SRDC list)": "Eremo Cemetery",
+    "Location": "Kishanganj Railway Stn.",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Sanitary burial ground",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.63855,
+    "Wikipedia N-DL Lon": 77.21219,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1803,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of British (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2412,
+     28.656
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "18a",
+    "Monument / Site Name": "Red Fort — Diwan-i-Am (Hall of Public Audience)",
+    "Official Name (SRDC list)": "Delhi Fort or Lal Qila (Naubat Khana, Diwan-i-Am, Mumtaz Mahal, Rang Mahal, Baithak, Musamman Burj, Diwan-i-Khas, Moti Masjid, Sawan Bhadon, Shah Burj, Hammam, gardens, paths, terraces and water courses)",
+    "Location": "Red Fort",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "4. Civic-Scientific, Educational & State Interface",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Formal state-public interface for grievances and royal audiences (sporadic public access)",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.65589,
+    "Wikipedia N-DL Lon": 77.242016,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1639,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"(1639–48)\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2404,
+     28.6411
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "19",
+    "Monument / Site Name": "Delhi Gate",
+    "Official Name (SRDC list)": "Delhi Gate",
+    "Location": "Daryaganj",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Southern city transit gateway of Shahjahanabad",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.6411,
+    "Wikipedia N-DL Lon": 77.2404,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1526,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Early Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2165,
+     28.6272
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "23",
+    "Monument / Site Name": "Jantar Mantar",
+    "Official Name (SRDC list)": "Jantar Mantar",
+    "Location": "Connaught Place",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "4. Civic-Scientific, Educational & State Interface",
+    "Empire (Primary)": "Late Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Public astronomical observatory and calendrical instrument",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.627172,
+    "Wikipedia N-DL Lon": 77.216463,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1724,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"Built 1724\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.229,
+     28.6664
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "24",
+    "Monument / Site Name": "Kashmeri Gate and portion of the City Wall including Water Bastions & ditch",
+    "Official Name (SRDC list)": "Kashmeri Gate and portion of the City Wall on either side up to and including the water Bastions, and the ditch",
+    "Location": "Kashmeri Gate",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": "Early Mughal",
+    "Attribution Confidence": "High",
+    "Classification Notes": "Northern city transit gate and municipal fortification wall",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.66644,
+    "Wikipedia N-DL Lon": 77.229,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1835,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"built in 1835\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2455,
+     28.6352
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "25",
+    "Monument / Site Name": "Kotla Ferozabad (walls, bastions, gateways, old Mosque, well)",
+    "Official Name (SRDC list)": "Kotla Ferozabad with the remaining walls, bastions, gateways, gardens, the old Mosque, well and all ruined buildings",
+    "Location": "Bahadur Shah Zafar Marg",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Fortified citadel with congregational mosque and public well",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.635208,
+    "Wikipedia N-DL Lon": 77.245546,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2409,
+     28.6359
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "26",
+    "Monument / Site Name": "Lal Darwaza (Khooni Darwaza)",
+    "Official Name (SRDC list)": "Lal Darwaza, the northern gate of the outer walls of the Delhi of Shershah",
+    "Location": "South of Delhi Gate",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Suri",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Northern urban transit gate of Sher Shah's Delhi",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.635891,
+    "Wikipedia N-DL Lon": 77.240897,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1540,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Suri (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2362,
+     28.6613
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "27",
+    "Monument / Site Name": "Lothian Road Cemetery",
+    "Official Name (SRDC list)": "Lothian Road Cemetery",
+    "Location": "Kashmeri Gate",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Sanitary burial ground",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.66127,
+    "Wikipedia N-DL Lon": 77.23622,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1803,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of British (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2309,
+     28.6706
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "28",
+    "Monument / Site Name": "The Mosque, Qudsia Garden",
+    "Official Name (SRDC list)": "The Mosque",
+    "Location": "Qudsia Garden",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Late Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Congregational mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.67056,
+    "Wikipedia N-DL Lon": 77.23087,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1707,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Late Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2345,
+     28.6622
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "29",
+    "Monument / Site Name": "Mutiny Telegraph Memorial",
+    "Official Name (SRDC list)": "Mutiny Telegraph Memorial",
+    "Location": "In front of Old Telegraph Building, Kashmeri Gate",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Civic memorial to colonial telegraph communications",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.662186,
+    "Wikipedia N-DL Lon": 77.234479,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1803,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of British (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2247,
+     28.6687
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "30",
+    "Monument / Site Name": "Nicholson (Kashmeri Gate) Cemetery",
+    "Official Name (SRDC list)": "Nicholson (or Kashmeri Gate) Cemetery",
+    "Location": "Kashmeri Gate",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Sanitary burial ground",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.66874,
+    "Wikipedia N-DL Lon": 77.22468,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1803,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of British (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.226,
+     28.668
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "31",
+    "Monument / Site Name": "Nicholson Statue and its platform and surrounding gardens",
+    "Official Name (SRDC list)": "Nicholson statue and its platform, surrounding gardens, paths and enclosure wall",
+    "Location": "Outside Kashmeri Gate",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Public civic park & monument (statue removed)",
+    "Coordinate Precision": "Demolished / Missing (Approx. Site)",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": "Statue removed in 1970s; deleted from list Dec 2024 (Wikipedia)",
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1803,
+    "year_precision": "empire-range",
+    "year_lost": 1970,
+    "year_basis": "Start of British (no date in Basis); lost: \"Statue removed in 1970s\" (decade)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2122,
+     28.676
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "32",
+    "Monument / Site Name": "Old Baoli immediately to the west of Hindu Rao's House",
+    "Official Name (SRDC list)": "Old Baoli immediately to the west of Hindu Rao's House",
+    "Location": "On the Ridge, Delhi",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Stepwell water provisioning",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.676,
+    "Wikipedia N-DL Lon": 77.2122,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2312,
+     28.6706
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "33",
+    "Monument / Site Name": "The Old Entrance Gateway of the Qudsia Garden",
+    "Official Name (SRDC list)": "The Old Entrance Gateway of the Garden",
+    "Location": "Qudsia, Delhi",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "Late Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Gateway to public/royal pleasure garden",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.67055,
+    "Wikipedia N-DL Lon": 77.2312,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1707,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Late Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2132,
+     28.6764
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "34",
+    "Monument / Site Name": "The Pirghaib to the north and near Hindu Rao's House",
+    "Official Name (SRDC list)": "The Pirghaib to the north and near Hindu Rao's House",
+    "Location": "On the Ridge, Delhi",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "4. Civic-Scientific, Educational & State Interface",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": "British",
+    "Attribution Confidence": "High",
+    "Classification Notes": "Observatory/lodge used as Great Trigonometrical Survey station",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.67642,
+    "Wikipedia N-DL Lon": 77.21324,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2225,
+     28.6675
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "35",
+    "Monument / Site Name": "Portion of City wall near which Brig. Gen. John Nicholson was mortally wounded",
+    "Official Name (SRDC list)": "Portion of City wall near which Brig. John Nicholson was mortally wounded on 14th Sept. 1857",
+    "Location": "On the Ridge / Near Kabuli Gate",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": "British",
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Municipal fortification wall",
+    "Coordinate Precision": "Approximate (Locality)",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1526,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Early Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2016,
+     28.6736
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "36",
+    "Monument / Site Name": "The Punjabi Gate in the Roshanara Bagh",
+    "Official Name (SRDC list)": "The Punjabi Gate in the Roshanara Bagh",
+    "Location": "Subji Mandi",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Gateway to historic public garden",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.67362,
+    "Wikipedia N-DL Lon": 77.20161,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1650,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"c. 1650\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2432,
+     28.6095
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "37",
+    "Monument / Site Name": "Purana Qila (walls, arcades, gateways, bastions, Qila-i-Kuhna Mosque, Sher Mandal)",
+    "Official Name (SRDC list)": "Purana Qila (Inderpat) with all its walls, arcades, gateways, bastions, gardens, the Mosque of Sher Shah (Qila Kohna Masjid), the Sher Mandal and entrances to subterranean passages",
+    "Location": "Indrapath, Mathura Road",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Suri",
+    "Empire (Secondary)": "Early Mughal",
+    "Attribution Confidence": "High",
+    "Classification Notes": "Fortified citadel walls, congregational mosque, and library",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.609531,
+    "Wikipedia N-DL Lon": 77.243207,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1540,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"rebuilt the citadel (1540–45)\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2055,
+     28.6935
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "38",
+    "Monument / Site Name": "Rajpur (Mutiny Cemetery)",
+    "Official Name (SRDC list)": "Rajpur (Mutiny Cemetery)",
+    "Location": "Old Rajpur Cantonment",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Sanitary burial ground",
+    "Coordinate Precision": "Approximate (Locality)",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": "Only gateway survives; rest built over (Wikipedia)",
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1803,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of British (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2335,
+     28.6628
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "39",
+    "Monument / Site Name": "The remaining gateways of the old Magazine with adjoining buildings",
+    "Official Name (SRDC list)": "The remaining gateways of the old Magazine with their adjoining buildings",
+    "Location": "The Post Office, Delhi",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "British",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Colonial military ordnance/ammunition depot",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1803,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of British (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2398,
+     28.6085
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "40",
+    "Monument / Site Name": "Sher Shah's Gate with adjoining walls, bastions and double-line bazaar structure",
+    "Official Name (SRDC list)": "Sher Shah's gate with adjoining curtain walls, bastions and remains of the double line of structures in front",
+    "Location": "Opposite Purana Qila",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Suri",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Urban transit gate with commercial bazaar arcades",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.608692,
+    "Wikipedia N-DL Lon": 77.23906,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1540,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Suri (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2403,
+     28.6538
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "45",
+    "Monument / Site Name": "Sunehri Masjid near Delhi Fort",
+    "Official Name (SRDC list)": "Sunehri Masjid near Delhi Fort",
+    "Location": "Delhi Fort",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Late Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Congregational neighborhood mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 381 m — review",
+    "Wikipedia N-DL Lat": 28.6504529,
+    "Wikipedia N-DL Lon": 77.2394253,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1707,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Late Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1981,
+     28.6703
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "48",
+    "Monument / Site Name": "Tomb of Roshanara & Baradari",
+    "Official Name (SRDC list)": "Tomb of Roshanara & Baradari",
+    "Location": "Sabzi Mandi",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "6. Public Green Space, Civic Memorials & Sanitary Burial Grounds",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Historic garden pavilion and public park",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 420 m — review",
+    "Wikipedia N-DL Lat": 28.6736,
+    "Wikipedia N-DL Lon": 77.2002,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1526,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Early Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1906,
+     28.6853
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "51",
+    "Monument / Site Name": "Tripolia Gateways",
+    "Official Name (SRDC list)": "Tripolia Gateways",
+    "Location": "Delhi-Karnal Road (GT Road)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Late Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Triple-arched transit gateways on Grand Trunk Road",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 507 m — review",
+    "Wikipedia N-DL Lat": 28.68533,
+    "Wikipedia N-DL Lon": 77.1958,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1707,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Late Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.225,
+     28.6261
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "52",
+    "Monument / Site Name": "Uggar Sain's Baoli (Agrasen ki Baoli)",
+    "Official Name (SRDC list)": "Uggar Sain's Baoli",
+    "Location": "Near Jantar Mantar",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": "Lodi",
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Public stepwell water reservoir",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.62622484,
+    "Wikipedia N-DL Lon": 77.22502191,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1301,
+    "year_precision": "century",
+    "year_lost": null,
+    "year_basis": "Basis: \"14th century\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2417,
+     28.5916
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "54",
+    "Monument / Site Name": "Baoli at Ghiaspur (Nizamuddin Baoli)",
+    "Official Name (SRDC list)": "Baoli at Ghiaspur",
+    "Location": "Nizamuddin",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Active communal stepwell",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5919,
+    "Wikipedia N-DL Lon": 77.2419,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1321,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"Built 1321–22\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2421,
+     28.5914
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "56",
+    "Monument / Site Name": "Tomb of Amir Khusro",
+    "Official Name (SRDC list)": "Tomb of Amir Khusro, Ghiaspur",
+    "Location": "Ghiaspur, Nizamuddin",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": "Tughlaq",
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Public Sufi shrine and communal spiritual center",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5911,
+    "Wikipedia N-DL Lon": 77.2419,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1605,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"dates to 1605\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2419,
+     28.5914
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "58",
+    "Monument / Site Name": "Tomb of Nizamuddin Aulia",
+    "Official Name (SRDC list)": "Tomb of Nizamuddin Aulia, Ghiaspur No. 197",
+    "Location": "Ghiaspur, Nizamuddin",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": "Tughlaq",
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Major public Sufi shrine and charitable commons",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5913,
+    "Wikipedia N-DL Lon": 77.2419,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1562,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"rebuilt in 1562\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.193,
+     28.554
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "60",
+    "Monument / Site Name": "Hauz Khas Complex (Tomb of Feroz Shah, Madrasa, Dalans, Chhatris, Reservoir)",
+    "Official Name (SRDC list)": "Hauz Khas: Tomb of Ferozshah, domed buildings, dalans, chhatris, gate, courtyard and surrounding land",
+    "Location": "Hauz Khas",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": "Khaliji",
+    "Attribution Confidence": "High",
+    "Classification Notes": "Major hydraulic reservoir (hauz) + public madrasa complex",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.553,
+    "Wikipedia N-DL Lon": 77.1934,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1350,
+    "year_precision": "decade",
+    "year_lost": null,
+    "year_basis": "Basis: \"(1350s–1388)\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1945,
+     28.5594
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "61",
+    "Monument / Site Name": "Bag-i-Alam Gumbad with a Mosque",
+    "Official Name (SRDC list)": "Bagh-i-Alam Gumbad with a Mosque",
+    "Location": "Humayunpur",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Includes neighborhood mosque for communal worship",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 528 m — review",
+    "Wikipedia N-DL Lat": 28.5561,
+    "Wikipedia N-DL Lon": 77.1984,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2458,
+     28.5914
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "64",
+    "Monument / Site Name": "Arab Sarai",
+    "Official Name (SRDC list)": "Arab Sarai",
+    "Location": "Patti Ghiapur, Inderpat",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Caravanserai for travelers and artisans",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.59123,
+    "Wikipedia N-DL Lon": 77.24833,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1560,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"c. 1560–61\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2456,
+     28.592
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "65",
+    "Monument / Site Name": "Gateway of Arab Sarai facing North towards Purana Qila",
+    "Official Name (SRDC list)": "The Gateway of Arab Sarai facing North towards Purana Qila",
+    "Location": "Near Arab Sarai Village",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Caravanserai transit gateway",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.59144,
+    "Wikipedia N-DL Lon": 77.24796,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1560,
+    "year_precision": "decade",
+    "year_lost": null,
+    "year_basis": "Basis: \"c. 1560s\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2468,
+     28.5913
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "66",
+    "Monument / Site Name": "Gateway of Arab Sarai facing East towards Humayun's Tomb",
+    "Official Name (SRDC list)": "The Gateway of Arab Sarai facing East towards the tomb of Humayun",
+    "Location": "Near Arab Sarai Village",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Caravanserai transit gateway",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5912,
+    "Wikipedia N-DL Lon": 77.2488,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1560,
+    "year_precision": "decade",
+    "year_lost": null,
+    "year_basis": "Basis: \"c. 1560s\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2475,
+     28.5925
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "67",
+    "Monument / Site Name": "Remaining Gateways of Arab Sarai and Abadi-Bagh-Buhalima",
+    "Official Name (SRDC list)": "Remaining Gateways of Arab Sarai and of Abadi-Bagh-Buhalima",
+    "Location": "Near Arab Sarai Village",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Caravanserai and garden transit gateways",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.59125,
+    "Wikipedia N-DL Lon": 77.24769,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1501,
+    "year_precision": "century",
+    "year_lost": null,
+    "year_basis": "Basis: \"16th-c.\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2225,
+     28.5942
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "72",
+    "Monument / Site Name": "Old Lodi Bridge (Athpula) with approaches",
+    "Official Name (SRDC list)": "Old Lodi Bridge with approaches",
+    "Location": "Near Tomb of Sikandar Lodi, Khairpur",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Multi-arched public bridge",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5964,
+    "Wikipedia N-DL Lon": 77.2227,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1526,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Early Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2203,
+     28.5925
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "73",
+    "Monument / Site Name": "Mosque with dalans, courtyard and Bara Gumbad",
+    "Official Name (SRDC list)": "Mosque with the dalans and courtyard and the Bara Gumbad (domed entrance to the mosque)",
+    "Location": "Khairpur (Lodi Gardens)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Congregational mosque and gateway",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.59293,
+    "Wikipedia N-DL Lon": 77.22016,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.202,
+     28.5485
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "82",
+    "Monument / Site Name": "Idgah of Kharehra",
+    "Official Name (SRDC list)": "Idgah of Kharehra No. 287, Vol III",
+    "Location": "Kharehra village (Hauz Khas Enclave)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Open-air congregational prayer ground",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 302 m — review",
+    "Wikipedia N-DL Lat": 28.5485,
+    "Wikipedia N-DL Lon": 77.2051,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1404,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"built 1404–05\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2035,
+     28.5498
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "83",
+    "Monument / Site Name": "Nili Mosque",
+    "Official Name (SRDC list)": "Nili Mosque",
+    "Location": "Kharehra village (Hauz Khas Enclave)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Neighborhood congregational mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 541 m — review",
+    "Wikipedia N-DL Lat": 28.55354,
+    "Wikipedia N-DL Lon": 77.20705,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2197,
+     28.5314
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "85",
+    "Monument / Site Name": "Khirkee Masjid",
+    "Official Name (SRDC list)": "Khirkee Masjid",
+    "Location": "Village Khirkee",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Fortified congregational mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5312,
+    "Wikipedia N-DL Lon": 77.21945,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2217,
+     28.5297
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "86",
+    "Monument / Site Name": "Satpula",
+    "Official Name (SRDC list)": "Satpula III-216",
+    "Location": "Village Khirkee",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Seven-arched weir, dam, and water regulator",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.53166946,
+    "Wikipedia N-DL Lon": 77.22346622,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1811,
+     28.5186
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "88",
+    "Monument / Site Name": "Jahaz Mahal",
+    "Official Name (SRDC list)": "Jahaz Mahal",
+    "Location": "Mehrauli",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Pilgrim/traveler serai and pleasure pavilion",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 555 m — review",
+    "Wikipedia N-DL Lat": 28.5142,
+    "Wikipedia N-DL Lon": 77.1784,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1808,
+     28.518
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "89",
+    "Monument / Site Name": "Shamsi Talab (Hauz-i-Shamsi) with platform and entrance gates",
+    "Official Name (SRDC list)": "Shamsi Talab together with platform and entrance gates",
+    "Location": "Mehrauli",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "Delhi Sultanate Mamluk",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Large public water reservoir",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 609 m — review",
+    "Wikipedia N-DL Lat": 28.5134,
+    "Wikipedia N-DL Lon": 77.1774,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1206,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Delhi Sultanate Mamluk (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.182,
+     28.5215
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "90",
+    "Monument / Site Name": "Moti Masjid",
+    "Official Name (SRDC list)": "Moti Masjid",
+    "Location": "Mehrauli",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Late Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Congregational mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 314 m — review",
+    "Wikipedia N-DL Lat": 28.519165,
+    "Wikipedia N-DL Lon": 77.18018,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1707,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Late Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1855,
+     28.5245
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "93",
+    "Monument / Site Name": "Qutb Archaeological Area (Quwwat-ul-Islam Mosque, Qutb Minar, Alai Darwaza, Madrasa, etc.)",
+    "Official Name (SRDC list)": "The Qutab Archaeological Area (Mosque, Iron Pillar, Qutb Minar, unfinished Minar, colonnades, screen arches, tomb of Iltutmish, college, buildings of Alauddin, Tomb of Imam Zamin, carved stones, gateways incl. Alai Darwaza, graves)",
+    "Location": "Mehrauli",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Delhi Sultanate Mamluk",
+    "Empire (Secondary)": "Khaliji",
+    "Attribution Confidence": "High",
+    "Classification Notes": "First congregational mosque of Delhi + Alauddin's Madrasa",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.524468,
+    "Wikipedia N-DL Lon": 77.185451,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1206,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Delhi Sultanate Mamluk (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1858,
+     28.5197
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "95",
+    "Monument / Site Name": "Tomb and Mosque of Maulana Jamali Kamali",
+    "Official Name (SRDC list)": "Tomb and Mosque of Maulana Jamali Kamali",
+    "Location": "Mehrauli",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": "Lodi",
+    "Attribution Confidence": "High",
+    "Classification Notes": "Mosque and Sufi shrine",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5193,
+    "Wikipedia N-DL Lon": 77.187,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1528,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"built 1528–29\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1835,
+     28.522
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "96",
+    "Monument / Site Name": "Wall Mosque",
+    "Official Name (SRDC list)": "Wall mosque",
+    "Location": "Mehrauli",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": "Early Mughal",
+    "Attribution Confidence": "Low",
+    "Classification Notes": "Communal prayer wall mosque",
+    "Coordinate Precision": "Approximate (Locality)",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.52,
+    "Wikipedia N-DL Lon": 77.183,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1815,
+     28.524
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "97",
+    "Monument / Site Name": "Walls of Lal Kot and Rai Pithora's Fort (Sohan Gate to Adham Khan's Tomb)",
+    "Official Name (SRDC list)": "Walls of Lal Kot and Rai Pithora's fort from Sohan Gate to Adham Khan's tomb including the ditch",
+    "Location": "Mehrauli",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Tomar",
+    "Empire (Secondary)": "Chauhan",
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Municipal fortification walls and ditch",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5231,
+    "Wikipedia N-DL Lon": 77.182,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1060,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"c. 1060\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1875,
+     28.5215
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "98",
+    "Monument / Site Name": "Walls of Lal Kot and Rai Pithora's Fort at meeting point near Jamali Kamali",
+    "Official Name (SRDC list)": "Walls of Lal Kot and Rai Pithora's fort at the point where they meet",
+    "Location": "Mehrauli / Lado Sarai",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Tomar",
+    "Empire (Secondary)": "Chauhan",
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Municipal fortification walls",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 736,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tomar (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1852,
+     28.5236
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "99",
+    "Monument / Site Name": "Wall of Rai Pithora's Fort including gateways and bastions",
+    "Official Name (SRDC list)": "Wall of Rai Pithora's fort including gateways and bastions",
+    "Location": "Mehrauli",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Chauhan",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Municipal fortification walls and gates",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 928 m — review",
+    "Wikipedia N-DL Lat": 28.51957,
+    "Wikipedia N-DL Lon": 77.19352,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1166,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Chauhan (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2215,
+     28.572
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "100",
+    "Monument / Site Name": "Gates and walls of Mubarakpur Kotla",
+    "Official Name (SRDC list)": "Gates and walls of Mubarakpur Kotla",
+    "Location": "Mubarakpur Kotla",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Sayyid",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Fortified village/settlement perimeter walls and gates",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1414,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Sayyid (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2183,
+     28.5608
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "101",
+    "Monument / Site Name": "Moth-ki-Masjid",
+    "Official Name (SRDC list)": "Moth-ki-Masjid",
+    "Location": "Behind South Extension Part II",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Major congregational mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.562501,
+    "Wikipedia N-DL Lon": 77.217704,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2204,
+     28.5721
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "107",
+    "Monument / Site Name": "Mosque attached to Mubarak Shah Tomb",
+    "Official Name (SRDC list)": "Mosque attached to Mubarak Shah's Tomb",
+    "Location": "Mubarakpur Kotla",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Sayyid",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Neighborhood mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.572322,
+    "Wikipedia N-DL Lon": 77.222245,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1414,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Sayyid (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1715,
+     28.5565
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "111",
+    "Monument / Site Name": "Baoli (Munirka II, 318)",
+    "Official Name (SRDC list)": "Baoli",
+    "Location": "Munirka",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Communal stepwell",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 724 m — review",
+    "Wikipedia N-DL Lat": 28.56224,
+    "Wikipedia N-DL Lon": 77.17501,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.172,
+     28.5562
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "113",
+    "Monument / Site Name": "Unnamed Mosque (Munirka 314)",
+    "Official Name (SRDC list)": "Unnamed Mosque",
+    "Location": "Munirka",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Neighborhood mosque",
+    "Coordinate Precision": "Approximate (Locality)",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 773 m — review",
+    "Wikipedia N-DL Lat": 28.56272,
+    "Wikipedia N-DL Lon": 77.17476,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1728,
+     28.557
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "118",
+    "Monument / Site Name": "Unnamed Mosque & Unnamed Tomb (Munirka 321 & 322)",
+    "Official Name (SRDC list)": "Unnamed Mosque and Unnamed Tomb",
+    "Location": "Munirka",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Includes neighborhood mosque",
+    "Coordinate Precision": "Approximate (Locality)",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 618 m — review",
+    "Wikipedia N-DL Lat": 28.5622,
+    "Wikipedia N-DL Lon": 77.17506,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2453,
+     28.5912
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "120",
+    "Monument / Site Name": "Afsar-wala-ki-Masjid with dalans and paved court",
+    "Official Name (SRDC list)": "Afsarwala-ki-Masjid with its dalans and paved court",
+    "Location": "Nizamuddin",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Neighborhood mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 302 m — review",
+    "Wikipedia N-DL Lat": 28.5928,
+    "Wikipedia N-DL Lon": 77.2478,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1560,
+    "year_precision": "decade",
+    "year_lost": null,
+    "year_basis": "Basis: \"1560s\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2481,
+     28.5864
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "122",
+    "Monument / Site Name": "Bara Pulah Bridge",
+    "Official Name (SRDC list)": "Bara Pulah bridge",
+    "Location": "South of Nizamuddin",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "11-arched stone transit bridge",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 573 m — review",
+    "Wikipedia N-DL Lat": 28.584,
+    "Wikipedia N-DL Lon": 77.2533,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1621,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"built 1621–22\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1583,
+     28.7297
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "136",
+    "Monument / Site Name": "Gateways of Badli-ki-Serai",
+    "Official Name (SRDC list)": "Gateways of Badli-ki-Sarai",
+    "Location": "Village Pipal Thala (GT Road)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Caravanserai transit gateways",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 1497 m — review",
+    "Wikipedia N-DL Lat": 28.71903,
+    "Wikipedia N-DL Lon": 77.16767,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1526,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Early Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2158,
+     28.5478
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "138",
+    "Monument / Site Name": "Siri Fort Wall remnants",
+    "Official Name (SRDC list)": "Ruined line of walls, bastions & gateways of Siri",
+    "Location": "Shahpur Jat",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Khaliji",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Municipal fortification walls of Siri",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 642 m — review",
+    "Wikipedia N-DL Lat": 28.55358,
+    "Wikipedia N-DL Lon": 77.21561,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1290,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Khaliji (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.208491,
+     28.547039
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "139",
+    "Monument / Site Name": "Internal buildings of Siri (Muhammadi Wali Masjid, Bulbul-ki, Makhdum-ki Masjid, Baradari, Motiyan-wala dome, Thana-wala / Tohfewala Gumbad)",
+    "Official Name (SRDC list)": "Internal buildings of Siri (Muhammadi Wali, Bul-Bul-ki, Makhdum ki, Baradari, Motiyan wala dome, Thana wala)",
+    "Location": "Shahpur Jat",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": "Khaliji; Tughlaq",
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Group of mosques and domed buildings inside/near Siri",
+    "Coordinate Precision": "Wikipedia N-DL list (one point for a group)",
+    "Coordinate Check": "Taken from Wikipedia N-DL list",
+    "Wikipedia N-DL Lat": 28.547039,
+    "Wikipedia N-DL Lon": 77.208491,
+    "Current Status": null,
+    "Reconciliation": "New/replaced to match official list",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.27595,
+     28.50432
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "140",
+    "Monument / Site Name": "Nai-ka-Kot",
+    "Official Name (SRDC list)": "Nai-ka-Kot",
+    "Location": "Tughlaqabad Kotla (Mehrauli–Badarpur Road)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Small fortified enclosure near Tughlaqabad",
+    "Coordinate Precision": "Wikipedia N-DL list",
+    "Coordinate Check": "Taken from Wikipedia N-DL list",
+    "Wikipedia N-DL Lat": 28.50432,
+    "Wikipedia N-DL Lon": 77.27595,
+    "Current Status": null,
+    "Reconciliation": "New/replaced to match official list",
+    "year_built": 1301,
+    "year_precision": "century",
+    "year_lost": null,
+    "year_basis": "Basis: \"(14th c.)\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2589,
+     28.5142
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "143",
+    "Monument / Site Name": "Walls of old city of Tughlaqabad",
+    "Official Name (SRDC list)": "Walls of old city of Tughlaqabad",
+    "Location": "Badarpur Zail",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Colossal municipal fortification walls",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 1543 m — review",
+    "Wikipedia N-DL Lat": 28.50779,
+    "Wikipedia N-DL Lon": 77.27291,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2595,
+     28.5135
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "144",
+    "Monument / Site Name": "Walls, gate and bastions of Citadel of Tughlaqabad",
+    "Official Name (SRDC list)": "Walls, gateways, bastions and internal buildings of inner and outer citadels of Tughlaqabad fort",
+    "Location": "Badarpur Zail",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Citadel fortifications",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.51459,
+    "Wikipedia N-DL Lon": 77.26046,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2689,
+     28.5061
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "145",
+    "Monument / Site Name": "Walls, gate and bastions of Adilabad (Mohammadabad) and causeway",
+    "Official Name (SRDC list)": "Walls, gate and bastions of Adilabad (Muhammadabad) and causeway from Tughlaqabad",
+    "Location": "Tughlaqabad",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Fortifications and transit causeway",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5054,
+    "Wikipedia N-DL Lon": 77.2678,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2328,
+     28.7138
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "147",
+    "Monument / Site Name": "The Mosque, Wazirabad",
+    "Official Name (SRDC list)": "The Mosque",
+    "Location": "Wazirabad",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Congregational mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 504 m — review",
+    "Wikipedia N-DL Lat": 28.7117609,
+    "Wikipedia N-DL Lon": 77.2281842,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.233,
+     28.714
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "148",
+    "Monument / Site Name": "Neighbouring Bridge, Wazirabad",
+    "Official Name (SRDC list)": "Neighbouring Bridge",
+    "Location": "Wazirabad",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Tughlaq",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Multi-arched stone bridge / barrage",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 515 m — review",
+    "Wikipedia N-DL Lat": 28.71214,
+    "Wikipedia N-DL Lon": 77.22816,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1320,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tughlaq (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2558,
+     28.5583
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "150",
+    "Monument / Site Name": "Ashoka Rock Edict",
+    "Official Name (SRDC list)": "Ashoka Rock Edict",
+    "Location": "Bahapur (East of Kailash / Srinivaspuri)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "4. Civic-Scientific, Educational & State Interface",
+    "Empire (Primary)": "Maurya",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Public state proclamation rock edict",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.55856,
+    "Wikipedia N-DL Lon": 77.25664,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": -268,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Maurya (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1935,
+     28.5265
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "151",
+    "Monument / Site Name": "Mandi Mosque",
+    "Official Name (SRDC list)": "Mandi Mosque",
+    "Location": "Lado Sarai",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Neighborhood mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 1574 m — review",
+    "Wikipedia N-DL Lat": 28.514696,
+    "Wikipedia N-DL Lon": 77.184601,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1819,
+     28.5192
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "152",
+    "Monument / Site Name": "Rajon-ki-Bain (Rajon ki Baoli) with Mosque and Chhatri",
+    "Official Name (SRDC list)": "Rajon-ki-Bain with Mosque and Chhatri",
+    "Location": "Lado Sarai (Mehrauli)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Public stepwell with attached mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.52035,
+    "Wikipedia N-DL Lon": 77.18342,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1912,
+     28.5248
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "153",
+    "Monument / Site Name": "Badaun Gate",
+    "Official Name (SRDC list)": "Badaun Gate",
+    "Location": "Lado Sarai",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Chauhan",
+    "Empire (Secondary)": "Tomar; Delhi Sultanate Mamluk",
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Historic city transit gateway",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 1019 m — review",
+    "Wikipedia N-DL Lat": 28.52398,
+    "Wikipedia N-DL Lon": 77.20159,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1166,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Chauhan (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1895,
+     28.5255
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "154",
+    "Monument / Site Name": "Gateway of Lal Kot",
+    "Official Name (SRDC list)": "Gateway of Lal Kot",
+    "Location": "Lado Sarai",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Tomar",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Fortress gateway",
+    "Coordinate Precision": "Approximate (Locality)",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 1077 m — review",
+    "Wikipedia N-DL Lat": 28.53012,
+    "Wikipedia N-DL Lon": 77.1798,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 736,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Tomar (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1905,
+     28.526
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "155",
+    "Monument / Site Name": "Gateway of Rai Pithora's Fort",
+    "Official Name (SRDC list)": "Gateway of Rai Pithora's fort",
+    "Location": "Lado Sarai",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Chauhan",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Fortress gateway",
+    "Coordinate Precision": "Approximate (Locality)",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1166,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Chauhan (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2055,
+     28.5285
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "156",
+    "Monument / Site Name": "Walls of Rai Pithora's Fort and Jahanpanah at meeting point",
+    "Official Name (SRDC list)": "Walls of Rai Pithora's fort and Jahanpanah at the point where they meet",
+    "Location": "Hauz Rani & Lado Sarai",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Chauhan",
+    "Empire (Secondary)": "Tughlaq",
+    "Attribution Confidence": "High",
+    "Classification Notes": "Municipal fortification walls",
+    "Coordinate Precision": "Approximate (Locality)",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 1342 m — review",
+    "Wikipedia N-DL Lat": 28.5385,
+    "Wikipedia N-DL Lon": 77.2132,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1166,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Chauhan (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1803,
+     28.5194
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "158",
+    "Monument / Site Name": "Gandhak ki Baoli",
+    "Official Name (SRDC list)": "Baoli known as Diving Well (Gandhak-ki-Baoli)",
+    "Location": "Mehrauli",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "Delhi Sultanate Mamluk",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Public stepwell with sulfurous water",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5208,
+    "Wikipedia N-DL Lon": 77.1815,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1206,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Delhi Sultanate Mamluk (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1808,
+     28.518
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "160",
+    "Monument / Site Name": "Hauz Shamsi with Jahaz Mahal / Pavilion",
+    "Official Name (SRDC list)": "Hauz Shamsi with central red stone pavilion",
+    "Location": "Mehrauli",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "1. Hydraulic & Water Provisioning",
+    "Empire (Primary)": "Delhi Sultanate Mamluk",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Public water reservoir",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 653 m — review",
+    "Wikipedia N-DL Lat": 28.51321,
+    "Wikipedia N-DL Lon": 77.17693,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1206,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Delhi Sultanate Mamluk (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.1852,
+     28.5247
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "161",
+    "Monument / Site Name": "Iron Pillar (Hindu)",
+    "Official Name (SRDC list)": "Iron Pillar (Hindu)",
+    "Location": "Mehrauli (Qutb Complex)",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "4. Civic-Scientific, Educational & State Interface",
+    "Empire (Primary)": "Gupta",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Public dynastic/metallurgical victory pillar & inscription",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.5247,
+    "Wikipedia N-DL Lon": 77.1849,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 301,
+    "year_precision": "century",
+    "year_lost": null,
+    "year_basis": "Basis: \"4th–5th c. CE\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.0885,
+     28.5915
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "162",
+    "Monument / Site Name": "Ancient Mosque, Palam",
+    "Official Name (SRDC list)": "Ancient Mosque",
+    "Location": "Palam",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "5. Social & Religious Commons",
+    "Empire (Primary)": "Lodi",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Neighborhood congregational mosque",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 1024 m — review",
+    "Wikipedia N-DL Lat": 28.5927,
+    "Wikipedia N-DL Lon": 77.0781,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1451,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Lodi (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2125,
+     28.6736
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "164",
+    "Monument / Site Name": "Ashokan Pillar",
+    "Official Name (SRDC list)": "Ashokan Pillar",
+    "Location": "On the Ridge near Hindu Rao Hospital",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "4. Civic-Scientific, Educational & State Interface",
+    "Empire (Primary)": "Maurya",
+    "Empire (Secondary)": "Tughlaq",
+    "Attribution Confidence": "High",
+    "Classification Notes": "Public state proclamation pillar relocated from Meerut",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Agrees with Wikipedia N-DL (≤300 m)",
+    "Wikipedia N-DL Lat": 28.6739,
+    "Wikipedia N-DL Lon": 77.2118,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": -268,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Maurya (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2095,
+     28.5365
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "165",
+    "Monument / Site Name": "Sarai Shahji",
+    "Official Name (SRDC list)": "Sarai Shahji",
+    "Location": "Malviya Nagar",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "2. Mobility, Transit & Trade Networks",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "Medium",
+    "Classification Notes": "Caravanserai for travelers",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 653 m — review",
+    "Wikipedia N-DL Lat": 28.5415378,
+    "Wikipedia N-DL Lon": 77.2060586,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1526,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Early Mughal (no date in Basis)"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2408,
+     28.6563
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "168",
+    "Monument / Site Name": "Red Fort fortification wall, Asad Burj, Water Gate, Delhi Gate, Lahori Gate, Jahangiri Gate, Chhatta Bazar, Baoli",
+    "Official Name (SRDC list)": "Red Fort fortification wall, Asad Burj, Water Gate, Delhi Gate, Lahori Gate, Jahangiri Gate, Chhatta Bazar, Baoli",
+    "Location": "Red Fort",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": "British",
+    "Attribution Confidence": "High",
+    "Classification Notes": "Outer defences, gates and covered bazaar of the Red Fort",
+    "Coordinate Precision": "Approximate (Lahori Gate; no N-DL coordinates published)",
+    "Coordinate Check": "No Wikipedia N-DL coordinates to compare",
+    "Wikipedia N-DL Lat": null,
+    "Wikipedia N-DL Lon": null,
+    "Current Status": null,
+    "Reconciliation": "New/replaced to match official list",
+    "year_built": 1639,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"1639–48\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.24354,
+     28.66052
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "169",
+    "Monument / Site Name": "Salimgarh Fort (walls, gates, bastions and buildings)",
+    "Official Name (SRDC list)": "Fortification walls, gates, bastions and ancient buildings of Salimgarh Fort",
+    "Location": "Bela Road",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Suri",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Island fortress / defense citadel",
+    "Coordinate Precision": "Wikipedia N-DL list",
+    "Coordinate Check": "Taken from Wikipedia N-DL list",
+    "Wikipedia N-DL Lat": 28.66052,
+    "Wikipedia N-DL Lon": 77.24354,
+    "Current Status": null,
+    "Reconciliation": "Moved from your S.No. 171",
+    "year_built": 1546,
+    "year_precision": "year",
+    "year_lost": null,
+    "year_basis": "Basis: \"Built 1546\""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     77.2425,
+     28.6435
+    ]
+   },
+   "properties": {
+    "SRDC / ASI S.No.": "170",
+    "Monument / Site Name": "Portion of the City Wall of Shahjahanabad",
+    "Official Name (SRDC list)": "Portion of the City Wall of Shahjahanabad",
+    "Location": "Ansari Road, Daryaganj",
+    "Access Type": "Public Infra",
+    "Infrastructure Category": "3. Collective Defense & Municipal Fortifications",
+    "Empire (Primary)": "Early Mughal",
+    "Empire (Secondary)": null,
+    "Attribution Confidence": "High",
+    "Classification Notes": "Municipal fortification wall",
+    "Coordinate Precision": "Exact",
+    "Coordinate Check": "Differs from Wikipedia N-DL point by 332 m — review",
+    "Wikipedia N-DL Lat": 28.64098,
+    "Wikipedia N-DL Lon": 77.24434,
+    "Current Status": null,
+    "Reconciliation": "Unchanged from your file",
+    "year_built": 1526,
+    "year_precision": "empire-range",
+    "year_lost": null,
+    "year_basis": "Start of Early Mughal (no date in Basis)"
+   }
+  }
+ ]
+}
