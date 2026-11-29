@@ -62,7 +62,7 @@ def ring_around(points, r_m, n=24):
 
 
 def main():
-    sheet = {str(f["properties"]["SRDC / ASI S.No."]): f for f in json.load(open("site/monuments.geojson", encoding="utf-8"))["features"]}
+    sheet = {str(f["properties"]["SRDC / ASI S.No."]): f for f in json.load(open("docs/monuments.geojson", encoding="utf-8"))["features"]}
     features = []
     for name, empire, snos, (start, s_src), (end, e_src) in CITIES:
         assert empire in EMPIRES, empire

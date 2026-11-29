@@ -1,5 +1,5 @@
 """Stage 1: add year_built / year_precision / year_lost to the ASI workbook,
-write data/undated.csv and regenerate site/monuments.geojson.
+write data/undated.csv and regenerate docs/monuments.geojson.
 
 Every source-derived year below is tied to the exact phrase it came from; the
 script asserts that phrase occurs in the row's Basis / Current Status text, so
@@ -143,8 +143,8 @@ def main():
 
     wb.save(XLSX)
 
-    os.makedirs("site", exist_ok=True)
-    with open("site/monuments.geojson", "w", encoding="utf-8") as f:
+    os.makedirs("docs", exist_ok=True)
+    with open("docs/monuments.geojson", "w", encoding="utf-8") as f:
         json.dump({"type": "FeatureCollection", "features": features}, f, ensure_ascii=False, indent=1)
 
     with open("data/undated.csv", "w", newline="", encoding="utf-8") as f:
@@ -153,7 +153,7 @@ def main():
         w.writerows(undated)
 
     # --- report ---
-    print(f"{len(features)} monuments -> site/monuments.geojson; {len(undated)} rows in data/undated.csv\n")
+    print(f"{len(features)} monuments -> docs/monuments.geojson; {len(undated)} rows in data/undated.csv\n")
     prec = Counter(ft["properties"]["year_precision"] for ft in features)
     print("year_precision:", dict(prec), "\n")
     cnt = Counter()

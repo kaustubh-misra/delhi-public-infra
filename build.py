@@ -1,5 +1,5 @@
 """Rebuild index.html from template.html + monuments.json (images, notes)
-+ site/monuments.geojson (year fields) + data/empires.json (reference periods)
++ docs/monuments.geojson (year fields) + data/empires.json (reference periods)
 + icons/*.svg (category icons)."""
 import glob
 import json
@@ -9,7 +9,7 @@ import re
 data = json.load(open("monuments.json", encoding="utf-8"))
 empires = json.load(open("data/empires.json", encoding="utf-8"))
 geo = {str(f["properties"]["SRDC / ASI S.No."]): f["properties"]
-       for f in json.load(open("site/monuments.geojson", encoding="utf-8"))["features"]}
+       for f in json.load(open("docs/monuments.geojson", encoding="utf-8"))["features"]}
 
 known = {e["name"] for e in empires}
 for m in data:
