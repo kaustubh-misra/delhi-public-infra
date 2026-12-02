@@ -69,15 +69,53 @@
   };
   body.classList.add("story");
 
+  // ---------- story ----------
+  const stepsEl = document.getElementById("steps"), badge = document.getElementById("yearbadge");
+  stepsEl.innerHTML = STORY.map((s, i) => `
+    <article class="step" id="step-${esc(s.id)}" data-step="${i}">
+      <div class="card">
+        <p class="kicker"><span class="n">${String(i + 1).padStart(2, "0")} / ${String(STORY.length).padStart(2, "0")}</span>
+          <span>Up to ${fmtY(s.year)}</span>${s.todo ? `<span class="draft" title="Placeholder text — rewrite in story.js">Draft</span>` : ""}</p>
+        <h2>${esc(s.title)}</h2>
+        ${String(s.text || "").split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join("")}
+        ${s.highlight.length ? `<ul class="chips" aria-label="Highlighted empires">${s.highlight.map(n =>
+          `<li><span class="dot" style="background:${empColor(n)}"></span>${esc(n)} <span style="opacity:.7">${esc(EMP[n].label)}</span></li>`).join("")}</ul>` : ""}
+      </div>
+    </article>`).join("");
+  const stepEls = [...stepsEl.querySelectorAll(".step")];
+
+  // ---------- fallback when the browser can't run the map (no WebGL) ----------
+  // Story text, write-up and footer still work; the map area shows a still image instead.
+  function webglAvailable() {
+    try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); }
+    catch { return false; }
+  }
+  function showNoMap(reason) {
+    body.classList.add("no-map");
+    document.getElementById("mapframe").insertAdjacentHTML("beforeend", `
+      <figure class="nomap">
+        <img src="images/map-fallback.jpg" alt="Map of Delhi showing the 94 monuments as pins coloured by empire">
+        <figcaption><strong>The interactive map couldn't start in this browser.</strong>
+          It needs WebGL (graphics acceleration), which is switched off or unavailable here. Turning on hardware
+          acceleration in your browser settings, fully restarting the browser, or opening the page in another
+          browser usually fixes it. Showing a still image of the map instead.</figcaption>
+      </figure>`);
+    console.warn("Interactive map disabled:", reason);
+  }
+
   // ---------- map ----------
   const lons = DATA.map(m => m.lon), lats = DATA.map(m => m.lat);
   const ALL_BOUNDS = [[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]];
   const first = STORY[0];
-  const map = new maplibregl.Map({
-    container: "map", style: styleUrl(),
-    center: first ? first.center : [77.21, 28.6], zoom: first ? first.zoom : 11,
-    attributionControl: { compact: true }, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false,
-  });
+  if (!window.maplibregl || !webglAvailable()) { showNoMap(window.maplibregl ? "WebGL unavailable" : "MapLibre failed to load"); return; }
+  let map;
+  try {
+    map = new maplibregl.Map({
+      container: "map", style: styleUrl(),
+      center: first ? first.center : [77.21, 28.6], zoom: first ? first.zoom : 11,
+      attributionControl: { compact: true }, cooperativeGestures: true, dragRotate: false, pitchWithRotate: false,
+    });
+  } catch (err) { showNoMap(err?.message || err); return; }
   window.delhiMap = map;   // handle for debugging / automated checks
   map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   map.addControl(new maplibregl.ScaleControl({ unit: "metric", maxWidth: 120 }), "bottom-left");
@@ -165,21 +203,6 @@
       map.setFilter("city-fill", NONE); map.setFilter("city-line", NONE);
     }
   }
-
-  // ---------- story ----------
-  const stepsEl = document.getElementById("steps"), badge = document.getElementById("yearbadge");
-  stepsEl.innerHTML = STORY.map((s, i) => `
-    <article class="step" id="step-${esc(s.id)}" data-step="${i}">
-      <div class="card">
-        <p class="kicker"><span class="n">${String(i + 1).padStart(2, "0")} / ${String(STORY.length).padStart(2, "0")}</span>
-          <span>Up to ${fmtY(s.year)}</span>${s.todo ? `<span class="draft" title="Placeholder text — rewrite in story.js">Draft</span>` : ""}</p>
-        <h2>${esc(s.title)}</h2>
-        ${String(s.text || "").split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join("")}
-        ${s.highlight.length ? `<ul class="chips" aria-label="Highlighted empires">${s.highlight.map(n =>
-          `<li><span class="dot" style="background:${empColor(n)}"></span>${esc(n)} <span style="opacity:.7">${esc(EMP[n].label)}</span></li>`).join("")}</ul>` : ""}
-      </div>
-    </article>`).join("");
-  const stepEls = [...stepsEl.querySelectorAll(".step")];
 
   function moveCamera(opts) {
     if (reduceMotion.matches) map.jumpTo(opts);
@@ -432,5 +455,5 @@
 })().catch(err => {
   console.error(err);
   const el = document.getElementById("steps");
-  if (el) el.insertAdjacentHTML("afterbegin", `<p style="padding:24px">The map could not load: ${String(err.message || err)}</p>`);
+  if (el) el.insertAdjacentHTML("afterbegin", `<p style="padding:24px">Sorry, the map could not load. Please try reloading the page or opening it in another browser.</p>`);
 });

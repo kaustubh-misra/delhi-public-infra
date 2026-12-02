@@ -271,6 +271,18 @@ details.sec summary { cursor: pointer; color: var(--muted); padding: 2px 0; }
 .ticks button.on { color: var(--ink); }
 .ticks b { font-weight: 500; color: var(--ink); margin-left: 3px; }
 
+/* no-WebGL fallback: still image in the map frame, story cards fully visible */
+.nomap { position: absolute; inset: 0; margin: 0; background: var(--surface-2); }
+.nomap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nomap figcaption {
+  position: absolute; left: 16px; right: 16px; bottom: 16px; max-width: 560px; padding: 12px 16px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow);
+  font-size: 15px; line-height: 1.45;
+}
+.nomap figcaption strong { display: block; font-weight: 500; font-size: 17px; margin-bottom: 2px; }
+.no-map #map, .no-map .yearbadge, .no-map .story-legend, .no-map .explore-ui, .no-map .explore-hint { display: none; }
+.no-map .card { opacity: 1; }
+
 /* popup card (Google-maps-like place card) */
 .maplibregl-popup-content { padding: 0; border-radius: 8px; overflow: hidden; width: 320px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-family: inherit; }
 .maplibregl-popup-anchor-bottom .maplibregl-popup-tip, .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
